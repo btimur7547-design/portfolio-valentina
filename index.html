@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Портфолио — Бурнашова Валентина</title>
+<meta name="description" content="Сайт-портфолио Бурнашовой Валентины: фирменный стиль, плакаты, типографика, живопись, оформление заказов.">
+<meta name="theme-color" content="#392E2C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23392E2C'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='26' fill='%23C79A55' text-anchor='middle'%3E%D0%91%D0%92%3C/text%3E%3C/svg%3E">
+<style>
+@font-face { font-family: 'franklin-heavy-part1'; src: url('assets/fonts/part1_franklin-heavy.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'franklin-heavy-part2'; src: url('assets/fonts/part2_franklin-heavy.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'franklin-medcond-part1'; src: url('assets/fonts/part1_franklin-medcond.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'franklin-medcond-part2'; src: url('assets/fonts/part2_franklin-medcond.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'mipgost-part1'; src: url('assets/fonts/part1_mipgost.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'mipgost-part2'; src: url('assets/fonts/part2_mipgost.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'franklin-medium-part1'; src: url('assets/fonts/part1_franklin-medium.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'courier-part1'; src: url('assets/fonts/part1_courier.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'courier-part2'; src: url('assets/fonts/part2_courier.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'sourceserif-part1'; src: url('assets/fonts/part1_sourceserif.otf') format('opentype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'montserrat-part2'; src: url('assets/fonts/part2_montserrat.otf') format('opentype'); font-weight: 400; font-style: normal; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:0;background:#17110f;font-family:Arial,sans-serif}
+#viewport{position:relative;min-height:100vh}
+#artboard{position:relative;width:711px;height:18779px;transform-origin:top left;overflow:hidden}
+.band{position:absolute;left:0;width:100%}
+.bg{position:absolute;left:0;top:0;display:block;pointer-events:none}
+.panel{position:absolute;display:block}
+.im{position:absolute;display:block;max-width:none}
+.im.works{z-index:41}
+.ln{position:absolute;white-space:pre;line-height:1;display:block;z-index:40}
+.anchor{position:absolute;left:0;width:1px;height:1px;visibility:hidden}
+.navbtn{position:absolute;display:block;cursor:pointer;border-radius:6px;z-index:50}
+.patch{position:absolute;display:block;max-width:none;z-index:39;pointer-events:none;background-repeat:no-repeat}
+.navbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+
+:root{
+  --pf-gold:#C79A55;
+  --pf-gold-ink:#A77D45;
+  --pf-gold-soft:rgba(199,154,85,.18);
+  --stage-bg:#392E2C;
+  --stage-fg:#F1E9DA;
+  --stage-soft:rgba(241,233,218,.62);
+  --stage-line:rgba(241,233,218,.14);
+  --stage-bar:rgba(57,46,44,.78);
+  --pf-ui: 'franklin-medium-part1', "Helvetica Neue", Arial, sans-serif;
+}
+html{background:#392E2C;scrollbar-gutter:stable}
+body{
+  background-color:#392E2C;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+  background-size:100vw 100vh;
+  overflow-x:hidden;
+}
+body[data-stage="light"]{
+  --stage-fg:#2B2622;
+  --stage-soft:rgba(43,38,34,.62);
+  --stage-line:rgba(43,38,34,.16);
+  --stage-bar:rgba(250,247,241,.74);
+}
+body.pf-lb-open{overflow:hidden}
+#artboard{opacity:0;transition:opacity 900ms ease}
+body.pf-ready #artboard{opacity:1}
+.pf-progress{position:fixed;left:0;top:0;height:3px;width:0;z-index:140;
+  background:linear-gradient(90deg,#8E6A34,#C79A55 45%,#F0D6A4);
+  box-shadow:0 0 12px rgba(199,154,85,.45);pointer-events:none}
+.pf-bar{position:fixed;left:0;right:0;top:0;z-index:130;height:62px;display:flex;align-items:center;
+  justify-content:space-between;gap:26px;padding:0 clamp(16px,3vw,34px);
+  background:var(--stage-bar);border-bottom:1px solid var(--stage-line);
+  -webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);
+  color:var(--stage-fg);font-family:var(--pf-ui);
+  transform:translateY(-102%);opacity:0;pointer-events:none;
+  transition:transform 480ms var(--pf-ease,cubic-bezier(.22,.61,.36,1)),opacity 380ms ease,background-color 700ms ease,border-color 700ms ease}
+.pf-bar.is-on{transform:none;opacity:1;pointer-events:auto}
+.pf-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;white-space:nowrap}
+.pf-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;
+  border:1px solid var(--pf-gold);color:var(--pf-gold);font-size:10px;letter-spacing:.08em}
+.pf-brand-name{font-size:13px;letter-spacing:.05em}
+.pf-brand-sub{display:block;margin-top:1px;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--stage-soft)}
+.pf-nav{display:flex;align-items:center;gap:4px;flex-wrap:nowrap}
+.pf-nav a{position:relative;padding:8px 11px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  text-decoration:none;color:var(--stage-soft);transition:color 240ms ease}
+.pf-nav a:hover{color:var(--pf-gold)}
+.pf-nav a.is-active{color:var(--stage-fg)}
+.pf-nav a.is-active::after{content:"";position:absolute;left:11px;right:11px;bottom:2px;height:1px;background:var(--pf-gold)}
+.pf-up{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--stage-line);
+  background:none;color:var(--stage-fg);cursor:pointer;transition:border-color 240ms,color 240ms,transform 240ms}
+.pf-up:hover{border-color:var(--pf-gold);color:var(--pf-gold);transform:translateY(-1px)}
+.pf-rail{position:fixed;left:clamp(14px,2.4vw,30px);top:50%;transform:translateY(-50%);z-index:120;
+  display:none;flex-direction:column;align-items:center;gap:9px;font-family:var(--pf-ui);pointer-events:none}
+@media (min-width:1180px){.pf-rail{display:flex}}
+.pf-rail button{pointer-events:auto;width:22px;height:2px;padding:0;border:0;border-radius:2px;background:var(--stage-line);
+  cursor:pointer;transition:background-color 260ms,width 260ms}
+.pf-rail button:hover{background:var(--pf-gold)}
+.pf-rail button.is-active{width:32px;background:var(--pf-gold)}
+.pf-rail-label{margin-top:12px;writing-mode:vertical-rl;transform:rotate(180deg);
+  font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:var(--stage-soft);
+  transition:color 700ms ease}
+.pf-zoom{position:fixed;right:clamp(14px,2.2vw,26px);bottom:clamp(14px,2.2vw,26px);z-index:130;
+  display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;
+  border:1px solid var(--stage-line);background:var(--stage-bar);color:var(--stage-fg);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-family:var(--pf-ui);
+  transition:background-color 700ms ease,border-color 700ms ease}
+.pf-zoom button{width:34px;height:34px;border:0;border-radius:50%;background:none;color:inherit;
+  font-size:17px;line-height:1;cursor:pointer;transition:background-color 200ms,color 200ms;display:grid;place-items:center}
+.pf-zoom button:hover{background:var(--pf-gold-soft);color:var(--pf-gold-ink)}
+.pf-zoom output{min-width:52px;text-align:center;font-size:10px;letter-spacing:.12em;color:var(--stage-soft)}
+.pf-hint{position:fixed;left:50%;bottom:clamp(14px,2.2vw,26px);transform:translateX(-50%) translateY(10px);
+  z-index:129;padding:10px 18px;border-radius:999px;border:1px solid var(--stage-line);background:var(--stage-bar);
+  color:var(--stage-soft);font-family:"Helvetica Neue",Arial,sans-serif;line-height:1;font-size:11px;
+  letter-spacing:.14em;text-transform:uppercase;
+  opacity:0;pointer-events:none;transition:opacity 500ms ease,transform 500ms ease}
+.pf-hint.is-on{opacity:1;transform:translateX(-50%)}
+/* images that open the viewer */
+img[data-lb]{cursor:zoom-in}
+img[data-lb]:hover{filter:brightness(1.03)}
+img[data-lb]:focus-visible{outline:2px solid var(--pf-gold);outline-offset:2px}
+/* ---- viewer ---- */
+.pf-lb{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:clamp(18px,5vw,56px);
+  background:rgba(16,12,9,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  font-family:var(--pf-ui);opacity:0;pointer-events:none;transition:opacity 300ms ease}
+.pf-lb.is-open{opacity:1;pointer-events:auto}
+.pf-lb-fig{margin:0;display:grid;justify-items:center;gap:16px;max-width:100%}
+.pf-lb-img{max-width:min(1120px,92vw);max-height:74vh;width:auto;height:auto;display:block;
+  box-shadow:0 34px 90px rgba(0,0,0,.65);background:#1d1713;transition:opacity 220ms ease}
+.pf-lb-bar{display:flex;align-items:center;gap:18px;color:#EFE6D3;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.pf-lb-sec{color:var(--pf-gold)}
+.pf-lb-count{color:rgba(239,230,211,.55)}
+.pf-lb-btn{position:fixed;z-index:301;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(239,230,211,.2);background:rgba(30,24,19,.6);color:#EFE6D3;font-size:20px;line-height:1;
+  cursor:pointer;transition:border-color 200ms,color 200ms,background-color 200ms}
+.pf-lb-btn:hover{border-color:var(--pf-gold);color:var(--pf-gold)}
+.pf-lb-close{top:18px;right:18px}
+.pf-lb-prev{left:16px;top:50%;margin-top:-23px}
+.pf-lb-next{right:16px;top:50%;margin-top:-23px}
+/* ---- contact info: floating button on the cover + dialog with two tabs ---- */
+.pf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pf-pay{display:inline-flex;align-items:center;gap:9px;height:36px;padding:0 16px 0 13px;border-radius:999px;
+  border:1px solid rgba(199,154,85,.55);background:rgba(45,36,33,.82);color:#F1E9DA;
+  -webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);
+  font-family:var(--pf-ui);font-size:10px;letter-spacing:.18em;text-transform:uppercase;line-height:1;cursor:pointer;
+  box-shadow:0 10px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,240,210,.08);
+  transition:border-color 240ms,color 240ms,background-color 240ms,transform 240ms,box-shadow 240ms,opacity 300ms}
+.pf-pay:hover{border-color:var(--pf-gold);color:#FFE9BD;transform:translateY(-1px);
+  box-shadow:0 14px 34px rgba(0,0,0,.34),0 0 0 4px rgba(199,154,85,.12)}
+.pf-pay:focus-visible{outline:2px solid var(--pf-gold);outline-offset:3px}
+.pf-pay svg{color:var(--pf-gold);flex:none}
+.pf-pay-float{position:fixed;top:16px;right:clamp(16px,3vw,34px);z-index:135;
+  opacity:0;transform:translateY(-6px);pointer-events:none}
+body.pf-ready .pf-pay-float{opacity:1;transform:none;pointer-events:auto}
+body.pf-ready .pf-pay-float:hover{transform:translateY(-1px)}
+body.pf-bar-on .pf-pay-float,body.pf-bar-on .pf-pay-float:hover{opacity:0;pointer-events:none;transform:translateY(-8px)}
+.pf-bar-end{display:flex;align-items:center;gap:8px;flex:none}
+.pf-pay-bar{height:32px;padding:0 14px 0 11px;background:transparent;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+.pf-pay-float span,.pf-pay-bar span{display:inline-block}
+.pf-paydlg{position:fixed;inset:0;z-index:320;display:grid;place-items:center;padding:20px;
+  background:rgba(16,12,9,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  font-family:var(--pf-ui);opacity:0;pointer-events:none;transition:opacity 280ms ease}
+.pf-paydlg.is-open{opacity:1;pointer-events:auto}
+body.pf-pay-open{overflow:hidden}
+.pf-paycard{position:relative;width:min(460px,100%);padding:34px 30px 22px;border-radius:22px;color:#F1E9DA;
+  background:radial-gradient(120% 90% at 100% 0%,rgba(199,154,85,.17),transparent 55%),linear-gradient(165deg,#3D322E,#2A2120 72%);
+  border:1px solid rgba(199,154,85,.38);
+  box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,238,205,.1);
+  transform:translateY(14px) scale(.98);transition:transform 340ms cubic-bezier(.22,.61,.36,1)}
+.pf-paydlg.is-open .pf-paycard{transform:none}
+.pf-paycard::before{content:"";position:absolute;left:34px;right:34px;top:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,#E6C88E,transparent)}
+.pf-payx{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;
+  border:1px solid rgba(241,233,218,.16);background:none;color:#EFE6D3;display:grid;place-items:center;cursor:pointer;
+  transition:border-color 200ms,color 200ms,background-color 200ms}
+.pf-payx:hover{border-color:var(--pf-gold);color:var(--pf-gold);background:rgba(199,154,85,.1)}
+.pf-payx:focus-visible{outline:2px solid var(--pf-gold);outline-offset:2px}
+.pf-payhead{display:flex;align-items:center;gap:14px;padding-right:28px}
+.pf-payemblem{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:var(--pf-gold);
+  border:1px solid rgba(199,154,85,.5);background:radial-gradient(circle at 35% 30%,rgba(199,154,85,.26),rgba(199,154,85,.06));
+  box-shadow:0 0 0 4px rgba(199,154,85,.07)}
+.pf-paykicker{display:block;font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--pf-gold);margin-bottom:5px}
+.pf-paytitle{display:block;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:22px;line-height:1.14;white-space:nowrap;
+  letter-spacing:.01em;color:#F8F1E3}
+.pf-tabs{position:relative;margin-top:22px;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;
+  background:rgba(0,0,0,.3);border:1px solid rgba(241,233,218,.1);box-shadow:inset 0 1px 3px rgba(0,0,0,.3)}
+.pf-tabs::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;
+  background:linear-gradient(180deg,#D9B272,#B08648);box-shadow:0 4px 16px rgba(199,154,85,.32),inset 0 1px 0 rgba(255,240,210,.35);
+  transition:transform 340ms cubic-bezier(.22,.61,.36,1)}
+.pf-tabs[data-tab="details"]::before{transform:translateX(100%)}
+.pf-tabs button{position:relative;z-index:1;height:34px;padding:0 6px;border:0;border-radius:999px;background:none;cursor:pointer;
+  font-family:inherit;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;line-height:1;color:rgba(241,233,218,.62);
+  transition:color 260ms ease}
+.pf-tabs button:hover{color:#F8F1E3}
+.pf-tabs button[aria-selected="true"]{color:#241C19}
+.pf-tabs button:focus-visible{outline:2px solid var(--pf-gold);outline-offset:2px}
+.pf-tabpane{margin-top:14px}
+.pf-tabpane[hidden]{display:none}
+.pf-tabpane:not([hidden]){animation:pfPaneIn 340ms cubic-bezier(.22,.61,.36,1)}
+@keyframes pfPaneIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.pf-paywho{margin:0 2px 12px;font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--pf-gold)}
+.pf-payrows{margin-top:0;display:grid;gap:9px}
+.pf-payrow{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:12px 13px 12px 16px;
+  border:1px solid rgba(241,233,218,.1);border-radius:14px;background:rgba(255,245,225,.035);color:inherit;text-align:left;
+  text-decoration:none;cursor:pointer;font-family:inherit;transition:border-color 220ms,background-color 220ms}
+.pf-payrow:hover{border-color:rgba(199,154,85,.6);background:rgba(199,154,85,.09)}
+.pf-payrow:focus-visible{outline:2px solid var(--pf-gold);outline-offset:2px}
+.pf-payrow.is-copied{border-color:var(--pf-gold);background:rgba(199,154,85,.13)}
+.pf-payrow-lab{display:block;font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(241,233,218,.55);margin-bottom:7px}
+.pf-payrow-num{display:block;font-size:clamp(14px,4.1vw,17.5px);letter-spacing:.055em;font-variant-numeric:tabular-nums;
+  white-space:nowrap;color:#F8F1E3;line-height:1.1}
+.pf-payrow-val{display:block;font-size:clamp(14px,4vw,17px);letter-spacing:.02em;white-space:nowrap;color:#F8F1E3;line-height:1.15}
+.pf-payrow-val.is-mail{font-size:clamp(13px,3.7vw,16px);letter-spacing:.01em}
+.pf-paycard a.pf-payrow:hover .pf-payrow-ic{background:var(--pf-gold);border-color:var(--pf-gold);color:#2A2120}
+.pf-payrow-ic{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;
+  border:1px solid rgba(199,154,85,.35);background:rgba(199,154,85,.08);color:var(--pf-gold);
+  transition:background-color 220ms,color 220ms,border-color 220ms}
+.pf-payrow:hover .pf-payrow-ic{background:rgba(199,154,85,.2)}
+.pf-payrow .ic-ok{display:none}
+.pf-payrow.is-copied .ic-copy{display:none}
+.pf-payrow.is-copied .ic-ok{display:block}
+.pf-payrow.is-copied .pf-payrow-ic{background:var(--pf-gold);border-color:var(--pf-gold);color:#2A2120}
+.pf-paynote{margin:16px 2px 0;font-size:10px;letter-spacing:.06em;color:rgba(241,233,218,.48);text-align:center}
+@media (max-width:760px){
+  .pf-pay-float{top:10px;right:10px;height:32px;padding:0 13px 0 10px;font-size:9px;letter-spacing:.14em}
+  .pf-pay-bar{padding:0;width:32px;justify-content:center}
+  .pf-pay-bar span{display:none}
+  .pf-paycard{padding:30px 18px 18px}
+  .pf-paytitle{font-size:20px;white-space:normal}
+  .pf-payhead{padding-right:34px}
+}
+@media (max-width:760px){
+  .pf-bar{height:54px;gap:8px;padding:0 10px}
+  .pf-brand{gap:0}
+  .pf-mark{width:26px;height:26px;font-size:9px}
+  .pf-brand-name,.pf-brand-sub{display:none}
+  .pf-nav{flex:1;min-width:0;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
+  .pf-nav::-webkit-scrollbar{display:none}
+  .pf-nav a{padding:7px 7px;font-size:9px;letter-spacing:.1em;white-space:nowrap}
+  .pf-up{display:none}
+  .pf-lb-prev{left:6px}.pf-lb-next{right:6px}
+  .pf-zoom{bottom:12px;right:12px}
+  .pf-hint{font-size:9px;padding:8px 12px;letter-spacing:.12em}
+}
+@media (prefers-reduced-motion: reduce){
+  #artboard,.pf-bar,.pf-lb{transition:none !important}
+  body{transition:none !important}
+}
+
+</style>
+</head>
+<body>
+<div id="viewport"><div id="artboard">
+<svg class="bg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 711 11361" width="711" height="11361" aria-hidden="true"><defs><clipPath id="bgclip0"><rect x="0.00" y="2302.00" width="518.00" height="149.30"/></clipPath><clipPath id="bgclip1"><rect x="530.00" y="2246.00" width="181.00" height="245.76"/></clipPath></defs><path d="M 0 0.28 H 711 V 11361 H 0 Z Z" fill="#392E2C"/><path d="M 0 1773 H 711 V 3575 H 0 Z Z" fill="#EEEBE4"/><path d="M 0 3046 H 711 V 3612 H 0 Z Z" fill="#FAC950"/><path d="M 79 3041 C 93.07 3041.41 112.45 3041.34 135.44 3039.21 C 135.44 3039.21 148.22 3037.91 160.84 3036.15 C 213.25 3028.82 392.95 2927.44 488.67 2908.49 C 535.95 2899.13 609.03 2900.6 711 2962 L 711 3045 C 474 3045.33 237 3045.67 0 3046 L 0 3031 Z" fill="#DDAC2E"/><path d="M 28.02 3041.05 C 46.52 3043.96 73.52 3046.93 106.14 3045.83 C 106.14 3045.83 132.07 3044.33 158.19 3040.76 C 323.11 3018.26 377.68 2934.6 489.78 2918.31 C 540.27 2910.97 614.04 2915.61 711 2973.36 L 711 3046.1 C 474 3046.77 237 3047.43 0 3048.1 L 0 3035 Z" fill="#FAC950"/><path d="M 711 2196 C 711.33 2099.67 711.67 2003.33 712 1907 C 475 1907.33 238 1907.67 1 1908 L 0.33 2074.13 C 4.05 2085.21 11.12 2100.5 25.25 2112.94 C 50.96 2135.58 85.76 2136.18 126.2 2132.34 C 205.05 2124.87 222.6 2108.42 279.39 2099.66 C 390.3 2082.56 483.26 2120.67 501.01 2128.26 C 517.37 2135.26 528.71 2141.41 537.55 2146.98 C 552.99 2156.68 557.4 2162.76 573.07 2171.13 C 585.46 2177.76 595.66 2181.04 603.14 2183.41 C 616.24 2187.55 635.62 2192.23 660 2193 Z" fill="#F8DE6D"/><path d="M 711 2162 C 710.67 2071.67 710.33 1981.33 710 1891 C 473.33 1890.33 236.67 1889.67 0 1889 L -0.76 2017.09 C 4.35 2037.9 15.8 2070.6 44.52 2089.85 C 101.57 2128.09 163.15 2070.6 308.01 2065.34 C 350.58 2063.8 419.37 2061.95 497.97 2090.88 C 511.99 2096.03 535.37 2110.99 584.31 2136.24 C 592.3 2140.36 604.24 2146.46 621 2152 C 643.21 2159.34 662.59 2161.97 676 2163 Z" fill="#FFEEAA"/><path d="M 0 1766 H 712 V 1891 H 0 Z Z" fill="#FFEEAA"/><path d="M 0 3599 H 712 V 5047 H 0 Z Z" fill="#EEEBE4"/><path d="M 0 5041 H 711 V 7225 H 0 Z Z" fill="#ECE4DB"/><path d="M 1 7215 H 710 V 9915 H 1 Z Z" fill="#DDDCC9"/><path d="M 520.49 7299.51 H 675.27 V 7384.5 H 520.49 Z Z" fill="#332114"/><path d="M 520.7 7410.51 H 675.48 V 7495.5 H 520.7 Z Z" fill="#DAEBDD"/><path d="M 520.64 7520.51 H 675.42 V 7605.5 H 520.64 Z Z" fill="#DC9E3A"/><path d="M 48.28 7685.11 H 181.04 V 7758.44 H 48.28 Z Z" fill="#494947"/><path d="M 50.65 7681.96 H 182.61 V 7756.77 H 50.65 Z Z" fill="#DC9D3C"/><path d="M 48.28 7602.83 H 181.04 V 7676.16 H 48.28 Z Z" fill="#494947"/><path d="M 50.65 7599.78 H 182.61 V 7674.59 H 50.65 Z Z" fill="#E0E9EF"/><path d="M 221.7 7598.49 H 470.48 V 7946.94 H 221.7 Z Z" fill="#494947"/><path d="M 223.43 7598.59 H 472.81 V 7944.6 H 223.43 Z Z" fill="#E0E9EF"/><path d="M 411.7 7669.36 H 661.31 V 7787.72 H 411.7 Z Z" fill="#E0E9EF"/><path d="M 411.7 7669.36 L 416.94 7692.86 L 654.74 7692.86 L 661.31 7669.36 Z" fill="#DC9D3C"/><path d="M 411.7 7810.53 H 661.31 V 7928.89 H 411.7 Z Z" fill="#E0E9EF"/><path d="M 49.12 7769 H 181.25 V 7947.94 H 49.12 Z Z" fill="#494947"/><path d="M 51.51 7767.64 H 182.61 V 7945.6 H 51.51 Z Z" fill="#DC9D3C"/><image href="assets/img/part1_img66_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(186.775 0 -0 363.766 524 1385)"/><image href="assets/img/part1_img77_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(186.775 0 -0 361.81 335 1361)"/><image href="assets/img/part1_img51_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(362.39 0 -0 149.82 6 1799)"/><image href="assets/img/part1_img52_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(128.411 0 -0 164.484 153 2124)"/><image href="assets/img/pdfcrop/part1_007.png" x="297.0" y="1980.0" width="207.0" height="144.0" preserveAspectRatio="none"/><image href="assets/img/pdfcrop/part1_008.png" x="162.0" y="1980.0" width="162.0" height="108.0" preserveAspectRatio="none"/><image href="assets/img/pdfcrop/part1_009.png" x="18.0" y="1998.0" width="153.0" height="198.0" preserveAspectRatio="none"/><image href="assets/img/pdfcrop/part1_010.png" x="486.0" y="1899.0" width="207.0" height="351.0" preserveAspectRatio="none"/><g clip-path="url(#bgclip0)"><image href="assets/img/part1_img58_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(540.023 0 -0 149.33 -22 2302)"/></g><image href="assets/img/part1_img59_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(288.786 0 -0 360.516 42 2857)"/><image href="assets/img/part1_img60_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(159.169 0 -0 147.221 301 2133)"/><image href="assets/img/part1_img61_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(384.62 0 -0 189.607 29 2639)"/><image href="assets/img/part1_img62_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(593.246 0 -0 120.511 5 2462)"/><image href="assets/img/part1_img63_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(230.667 0 -0 255.857 459 2618)"/><g clip-path="url(#bgclip1)"><image href="assets/img/part1_img64_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(182.345 0 -0 245.761 530 2246)"/></g><image href="assets/img/pdfcrop/part1_011.png" x="0.0" y="3195.0" width="567.0" height="387.0" preserveAspectRatio="none"/><image href="assets/img/pdfcrop/part1_012.png" x="342.0" y="2880.0" width="261.0" height="225.0" preserveAspectRatio="none"/><image href="assets/img/part1_img130_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(511.886 0 -0 348.221 45 7999)"/><image href="assets/img/part1_img131_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(511.886 0 -0 348.221 156 8223)"/><image href="assets/img/part1_img03_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(642.085 0 -0 408.874 38 8610)"/><image href="assets/img/part1_img132_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(297.239 0 -0 349.574 13 8653)"/><image href="assets/img/part1_img04_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(263.974 0 -0 362.734 383 9497)"/><image href="assets/img/part1_img05_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(263.974 0 -0 362.734 56 9497)"/><image href="assets/img/part1_img06_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(304.531 0 -0 412.438 320 9046)"/><image href="assets/img/part1_img07_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(289.291 -6.2195 9.3292 433.936 29 9009.22)"/><image href="assets/img/pdfcrop/part1_016.png" x="369.0" y="7632.0" width="333.0" height="198.0" preserveAspectRatio="none"/><image href="assets/img/pdfcrop/part1_017.png" x="369.0" y="7776.0" width="333.0" height="198.0" preserveAspectRatio="none"/><image href="assets/img/pdfcrop/part1_018.png" x="45.0" y="7830.0" width="144.0" height="117.0" preserveAspectRatio="none"/><image href="assets/img/pdfcrop/part1_019.png" x="45.0" y="7605.0" width="81.0" height="54.0" preserveAspectRatio="none"/><image href="assets/img/part1_img12_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(81.1063 0 -0 53.0219 228 7607)"/><image href="assets/img/pdfcrop/part1_020.png" x="423.0" y="7821.0" width="81.0" height="54.0" preserveAspectRatio="none"/><image href="assets/img/pdfcrop/part1_021.png" x="108.0" y="7614.0" width="72.0" height="45.0" preserveAspectRatio="none"/><image href="assets/img/pdfcrop/part1_022.png" x="234.0" y="7659.0" width="72.0" height="45.0" preserveAspectRatio="none"/><image href="assets/img/pdfcrop/part1_023.png" x="423.0" y="7875.0" width="81.0" height="45.0" preserveAspectRatio="none"/><image href="assets/img/part1_img18_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(103.359 0 -0 194.312 14.9793 7353.55)"/><image href="assets/img/part1_img19_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(78.889 0 -0 194.312 401.342 7357.84)"/><image href="assets/img/part1_img20_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(51.497 0 -0 194.312 118.338 7356.42)"/><image href="assets/img/part1_img21_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(78.1586 0 -0 194.312 251.662 7353.55)"/><image href="assets/img/part1_img22_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(70.1236 0 -0 194.312 176.099 7349.28)"/><image href="assets/img/part1_img23_x2.webp" x="0" y="0" width="1" height="1" preserveAspectRatio="none" transform="matrix(82.3587 0 -0 194.312 323.091 7362.73)"/><image href="assets/img/slices/part1_s121_x121.png" x="0.1" y="9914.7" width="312.1" height="34.5" preserveAspectRatio="none"/><image href="assets/img/slices/part1_s122_x139.png" x="278.0" y="9914.7" width="242.2" height="34.5" preserveAspectRatio="none"/><image href="assets/img/slices/part1_s123_x139.png" x="469.0" y="9914.7" width="242.1" height="34.5" preserveAspectRatio="none"/></svg>
+<div class="band" style="top:11361px;height:7418px;background:#3A2F2C"></div>
+<span id="design" class="anchor" style="top:1368px"></span><span id="posters" class="anchor" style="top:9972px"></span><span id="typography" class="anchor" style="top:11433px"></span><span id="painting" class="anchor" style="top:13234px"></span><span id="orders" class="anchor" style="top:14752px"></span><span id="personal" class="anchor" style="top:16389px"></span>
+<img class="im" src="assets/img/orn/muoma_ornament_x2.webp" style="left:22px;top:3823px;width:205px;height:74px" alt="">
+<img class="im" src="assets/img/orn/olonkho_deco1_x2.webp" style="left:32px;top:5110px;width:446px;height:240px" alt="">
+<img class="im" src="assets/img/orn/olonkho_deco2_x2.webp" style="left:25px;top:5668px;width:490px;height:93px" alt="">
+<img class="im" src="assets/img/orn/olonkho_strip_x2.webp" style="left:24px;top:6049px;width:655px;height:21px" alt="">
+<img class="im" src="assets/img/orn/ysyakh_deco1_x2.webp" style="left:30px;top:6371px;width:302px;height:99px" alt="">
+<img class="im" src="assets/img/orn/ysyakh_deco2_x2.webp" style="left:30px;top:6760px;width:356px;height:101px" alt="">
+<img class="im" src="assets/img/pdfcrop/part1_000.png" style="left:333.0px;top:126.0px;width:279.0px;height:198.0px" alt="" loading="lazy">
+<img class="im" src="assets/img/pdfcrop/part1_001.png" style="left:117.0px;top:135.0px;width:180.0px;height:180.0px" alt="" loading="lazy">
+<img class="im" src="assets/img/part1_img44_x2.webp" style="left:23.0px;top:435.0px;width:273.3px;height:205.0px" alt="" loading="lazy">
+<img class="im" src="assets/img/part1_img55_x2.webp" style="left:421.0px;top:666.0px;width:249.6px;height:288.3px" alt="" loading="lazy">
+<img class="im" src="assets/img/pdfcrop/part1_002.png" style="left:396.0px;top:9972.0px;width:270.0px;height:333.0px" alt="" loading="lazy" data-lb="assets/img/pdfcrop/part1_002.png" role="button" tabindex="0">
+<img class="im" src="assets/img/slices/part1_s007_x121.png" style="left:-0.0px;top:958.0px;width:312.1px;height:34.5px" alt="" loading="lazy">
+<img class="im" src="assets/img/slices/part1_s008_x139.png" style="left:277.9px;top:958.0px;width:242.2px;height:34.5px" alt="" loading="lazy">
+<img class="im" src="assets/img/slices/part1_s009_x139.png" style="left:468.8px;top:958.0px;width:242.2px;height:34.5px" alt="" loading="lazy">
+<img class="im" src="assets/img/slices/part1_s010_x121.png" style="left:-0.3px;top:1320.7px;width:312.2px;height:34.5px" alt="" loading="lazy">
+<img class="im" src="assets/img/slices/part1_s011_x139.png" style="left:277.7px;top:1320.7px;width:242.2px;height:34.5px" alt="" loading="lazy">
+<img class="im" src="assets/img/slices/part1_s012_x139.png" style="left:468.6px;top:1320.7px;width:242.2px;height:34.5px" alt="" loading="lazy">
+<img class="im" src="assets/img/part1_img71_x2.webp" style="left:202.4px;top:4738.0px;width:387.9px;height:298.8px" alt="" loading="lazy" data-lb="assets/img/part1_img71_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img72_x2.webp" style="left:331.8px;top:4589.7px;width:388.0px;height:301.0px;clip-path:inset(0.02px 8.80px 0.02px 0.00px)" alt="" loading="lazy" data-lb="assets/img/part1_img72_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img75_x2.webp" style="left:333.9px;top:4590.0px;width:383.8px;height:294.9px;clip-path:inset(0.00px 6.70px 0.00px 0.02px)" alt="" loading="lazy" data-lb="assets/img/part1_img75_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img74_x2.webp" style="left:371.1px;top:4627.8px;width:309.4px;height:219.3px" alt="" loading="lazy" data-lb="assets/img/part1_img74_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img75_x2.webp" style="left:206.5px;top:4738.0px;width:383.8px;height:294.9px" alt="" loading="lazy" data-lb="assets/img/part1_img75_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img76_x2.webp" style="left:245.4px;top:4775.4px;width:309.4px;height:219.3px" alt="" loading="lazy" data-lb="assets/img/part1_img76_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img78_x2.webp" style="left:-3.4px;top:4599.1px;width:250.5px;height:439.2px;clip-path:inset(0.00px 0.00px 0.02px 3.40px)" alt="" loading="lazy" data-lb="assets/img/part1_img78_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img79_x2.webp" style="left:37.1px;top:4636.0px;width:170.6px;height:364.3px" alt="" loading="lazy" data-lb="assets/img/part1_img79_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img80_x2.webp" style="left:578.0px;top:3848.0px;width:109.8px;height:119.4px" alt="" loading="lazy">
+<img class="im" src="assets/img/part1_img81_x2.webp" style="left:480.0px;top:4108.0px;width:238.0px;height:296.0px;clip-path:inset(0.00px 7.00px 0.02px 0.00px)" alt="" loading="lazy" data-lb="assets/img/part1_img81_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img82_x2.webp" style="left:97.0px;top:4418.0px;width:174.9px;height:228.5px" alt="" loading="lazy" data-lb="assets/img/part1_img82_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img83_x2.webp" style="left:275.0px;top:4423.0px;width:186.9px;height:218.6px" alt="" loading="lazy" data-lb="assets/img/part1_img83_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img84_x2.webp" style="left:423.0px;top:4395.0px;width:206.2px;height:275.3px" alt="" loading="lazy" data-lb="assets/img/part1_img84_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img85_x2.webp" style="left:580.0px;top:3964.0px;width:109.8px;height:118.9px" alt="" loading="lazy">
+<img class="im" src="assets/img/part1_img86_x2.webp" style="left:478.0px;top:3847.0px;width:117.8px;height:119.5px" alt="" loading="lazy">
+<img class="im" src="assets/img/part1_img87_x2.webp" style="left:0.0px;top:4095.0px;width:352.8px;height:345.6px" alt="" loading="lazy" data-lb="assets/img/part1_img87_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img89_x2.webp" style="left:314.0px;top:4105.0px;width:201.0px;height:314.8px" alt="" loading="lazy" data-lb="assets/img/part1_img89_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img90_x2.webp" style="left:362.0px;top:3714.0px;width:214.1px;height:90.3px" alt="" loading="lazy">
+<img class="im" src="assets/img/part1_img91_x2.webp" style="left:258.0px;top:3846.0px;width:161.6px;height:122.1px" alt="" loading="lazy" data-lb="assets/img/part1_img91_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img97_x2.webp" style="left:395.3px;top:3966.2px;width:141.5px;height:97.3px" alt="" loading="lazy">
+<img class="im" src="assets/img/part1_img93_x2.webp" style="left:8.0px;top:3925.0px;width:203.1px;height:126.7px" alt="" loading="lazy" data-lb="assets/img/part1_img93_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img94_x2.webp" style="left:576.0px;top:3701.0px;width:96.7px;height:107.7px" alt="" loading="lazy">
+<img class="im" src="assets/img/part1_img95_x2.webp" style="left:258.0px;top:3723.0px;width:108.2px;height:95.3px" alt="" loading="lazy">
+<img class="im" src="assets/img/part1_img96_x2.webp" style="left:11.0px;top:3702.0px;width:219.9px;height:114.6px" alt="" loading="lazy" data-lb="assets/img/part1_img96_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/pdfcrop/part1_013.png" style="left:252.0px;top:3960.0px;width:153.0px;height:108.0px" alt="" loading="lazy">
+<img class="im" src="assets/img/part1_img98_x2.webp" style="left:279.0px;top:5109.0px;width:125.6px;height:129.3px" alt="" loading="lazy">
+<img class="im" src="assets/img/part1_img100_x2.webp" style="left:-9.0px;top:5116.0px;width:212.1px;height:107.5px;clip-path:inset(0.00px 0.05px 0.00px 9.00px)" alt="" loading="lazy">
+<img class="im" src="assets/img/part1_img101_x2.webp" style="left:145.0px;top:5110.0px;width:147.6px;height:63.8px" alt="" loading="lazy">
+<img class="im" src="assets/img/part1_img102_x2.webp" style="left:0.0px;top:5328.0px;width:222.8px;height:324.3px" alt="" loading="lazy" data-lb="assets/img/part1_img102_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img103_x2.webp" style="left:139.0px;top:5346.0px;width:213.9px;height:317.3px" alt="" loading="lazy" data-lb="assets/img/part1_img103_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img104_x2.webp" style="left:299.5px;top:5311.1px;width:171.9px;height:362.4px" alt="" loading="lazy" data-lb="assets/img/part1_img104_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img105_x2.webp" style="left:28.7393px;top:5228px;width:1px;height:1px;transform-origin:0 0;transform:matrix(137.74,1.0258,-0.7393,99.2767,0,0)" alt="" loading="lazy">
+<img class="im" src="assets/img/part1_img106_x2.webp" style="left:145.0px;top:5200.0px;width:115.3px;height:155.4px" alt="" loading="lazy">
+<img class="im" src="assets/img/part1_img107_x2.webp" style="left:246.0px;top:5210.0px;width:106.2px;height:134.6px" alt="" loading="lazy">
+<img class="im" src="assets/img/part1_img108_x2.webp" style="left:406.468px;top:5487px;width:1px;height:1px;transform-origin:0 0;transform:matrix(155.908,1.3585,-1.4676,168.423,0,0)" alt="" loading="lazy">
+<img class="im" src="assets/img/part1_img109_x2.webp" style="left:554.0px;top:5472.0px;width:158.2px;height:200.3px;clip-path:inset(0.00px 1.20px 0.04px 0.00px)" alt="" loading="lazy" data-lb="assets/img/part1_img109_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img111_x2.webp" style="left:175.0px;top:6479.0px;width:185.8px;height:277.6px" alt="" loading="lazy" data-lb="assets/img/part1_img111_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img112_x2.webp" style="left:174.0px;top:6876.0px;width:188.4px;height:295.0px" alt="" loading="lazy" data-lb="assets/img/part1_img112_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img113_x2.webp" style="left:24.5px;top:5775.5px;width:523.3px;height:261.7px" alt="" loading="lazy" data-lb="assets/img/part1_img113_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img114_x2.webp" style="left:443.0px;top:5070.0px;width:266.9px;height:371.3px" alt="" loading="lazy" data-lb="assets/img/part1_img114_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img115_x2.webp" style="left:413.0px;top:6079.0px;width:292.0px;height:287.5px" alt="" loading="lazy" data-lb="assets/img/part1_img115_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img116_x2.webp" style="left:576.0px;top:5918.0px;width:113.5px;height:119.0px" alt="" loading="lazy">
+<img class="im" src="assets/img/part1_img117_x2.webp" style="left:576.0px;top:5776.0px;width:114.2px;height:125.0px" alt="" loading="lazy">
+<img class="im" src="assets/img/part1_img118_x2.webp" style="left:27.0px;top:6084.0px;width:351.9px;height:277.0px" alt="" loading="lazy" data-lb="assets/img/part1_img118_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img119_x2.webp" style="left:371.0px;top:6851.0px;width:354.8px;height:293.3px;clip-path:inset(0.00px 14.80px 0.00px 0.00px)" alt="" loading="lazy" data-lb="assets/img/part1_img119_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img120_x2.webp" style="left:367.0px;top:6441.0px;width:343.2px;height:291.0px" alt="" loading="lazy" data-lb="assets/img/part1_img120_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img122_x2.webp" style="left:27.0px;top:6511.0px;width:135.2px;height:214.0px" alt="" loading="lazy">
+<img class="im" src="assets/img/part1_img123_x2.webp" style="left:32.0px;top:6917.0px;width:135.0px;height:212.8px" alt="" loading="lazy">
+<img class="im" src="assets/img/part1_img28_x2.webp" style="left:480.0px;top:11046.0px;width:210.7px;height:298.0px" alt="" loading="lazy" data-lb="assets/img/part1_img28_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img29_x2.webp" style="left:255.9px;top:10376.0px;width:212.1px;height:299.9px" alt="" loading="lazy" data-lb="assets/img/part1_img29_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img30_x2.webp" style="left:251.0px;top:11047.0px;width:209.0px;height:295.6px" alt="" loading="lazy" data-lb="assets/img/part1_img30_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img31_x2.webp" style="left:480.4px;top:10376.8px;width:211.0px;height:298.4px" alt="" loading="lazy" data-lb="assets/img/part1_img31_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img32_x2.webp" style="left:24.0px;top:10376.0px;width:211.9px;height:300.0px" alt="" loading="lazy" data-lb="assets/img/part1_img32_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img33_x2.webp" style="left:22.0px;top:10713.0px;width:203.2px;height:297.0px" alt="" loading="lazy" data-lb="assets/img/part1_img33_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img34_x2.webp" style="left:478.0px;top:10711.3px;width:210.9px;height:298.7px" alt="" loading="lazy" data-lb="assets/img/part1_img34_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img36_x2.webp" style="left:267.0px;top:10713.0px;width:169.7px;height:297.0px" alt="" loading="lazy" data-lb="assets/img/part1_img36_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part1_img37_x2.webp" style="left:22.0px;top:11047.0px;width:210.0px;height:294.0px" alt="" loading="lazy" data-lb="assets/img/part1_img37_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img00_x2.webp" style="left:223.8px;top:13321.5px;width:466.5px;height:239.4px" alt="" loading="lazy" data-lb="assets/img/part2_img00_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img01_x2.webp" style="left:246.6px;top:14762.2px;width:427.6px;height:318.0px" alt="" loading="lazy" data-lb="assets/img/part2_img01_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img32_x2.webp" style="left:-2.7px;top:11379.8px;width:312.1px;height:34.4px" alt="" loading="lazy">
+<img class="im" src="assets/img/part2_img35_x2.webp" style="left:275.3px;top:11379.8px;width:242.2px;height:34.4px" alt="" loading="lazy">
+<img class="im" src="assets/img/part2_img35_x2.webp" style="left:466.2px;top:11379.8px;width:242.2px;height:34.4px" alt="" loading="lazy">
+<img class="im" src="assets/img/part2_img45_x2.webp" style="left:70.9px;top:12979.0px;width:302.4px;height:83.3px" alt="" loading="lazy">
+<img class="im" src="assets/img/part2_img47_x2.webp" style="left:359.6px;top:12916.8px;width:296.5px;height:77.8px" alt="" loading="lazy">
+<img class="im" src="assets/img/part2_img48_x2.webp" style="left:264.0px;top:12979.0px;width:258.7px;height:81.3px" alt="" loading="lazy">
+<img class="im" src="assets/img/part2_img49_x2.webp" style="left:71.1px;top:13072.5px;width:232.5px;height:72.5px" alt="" loading="lazy">
+<img class="im" src="assets/img/part2_img50_x2.webp" style="left:264.0px;top:13077.6px;width:247.2px;height:70.2px" alt="" loading="lazy">
+<img class="im" src="assets/img/part2_img02_x2.webp" style="left:46.7px;top:12760.2px;width:496.4px;height:148.2px" alt="" loading="lazy" data-lb="assets/img/part2_img02_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img03_x2.webp" style="left:263.9px;top:12681.6px;width:388.5px;height:78.6px" alt="" loading="lazy">
+<img class="im" src="assets/img/part2_img32_x2.webp" style="left:-1.0px;top:13184.2px;width:312.1px;height:34.5px" alt="" loading="lazy">
+<img class="im" src="assets/img/part2_img35_x2.webp" style="left:277.0px;top:13184.2px;width:242.2px;height:34.5px" alt="" loading="lazy">
+<img class="im" src="assets/img/part2_img35_x2.webp" style="left:467.9px;top:13184.2px;width:242.2px;height:34.5px" alt="" loading="lazy">
+<img class="im" src="assets/img/part2_img07_x2.webp" style="left:367.0px;top:13645.2px;width:149.0px;height:191.8px" alt="" loading="lazy" data-lb="assets/img/part2_img07_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img08_x2.webp" style="left:520.7px;top:13838.3px;width:162.9px;height:194.6px" alt="" loading="lazy" data-lb="assets/img/part2_img08_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img09_x2.webp" style="left:223.7px;top:13844.2px;width:264.3px;height:185.4px" alt="" loading="lazy" data-lb="assets/img/part2_img09_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img10_x2.webp" style="left:523.4px;top:13645.7px;width:157.5px;height:190.7px" alt="" loading="lazy" data-lb="assets/img/part2_img10_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img11_x2.webp" style="left:219.9px;top:13645.2px;width:136.0px;height:184.9px" alt="" loading="lazy">
+<img class="im" src="assets/img/part2_img13_x2.webp" style="left:141.4px;top:14077.8px;width:247.0px;height:357.2px" alt="" loading="lazy" data-lb="assets/img/part2_img13_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img14_x2.webp" style="left:397.4px;top:14455.8px;width:291.9px;height:201.6px" alt="" loading="lazy" data-lb="assets/img/part2_img14_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img15_x2.webp" style="left:417.4px;top:14076.8px;width:266.0px;height:359.7px" alt="" loading="lazy" data-lb="assets/img/part2_img15_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img16_x2.webp" style="left:129.4px;top:14456.8px;width:260.6px;height:198.7px" alt="" loading="lazy" data-lb="assets/img/part2_img16_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img32_x2.webp" style="left:-0.7px;top:14704.3px;width:312.1px;height:34.5px" alt="" loading="lazy">
+<img class="im" src="assets/img/part2_img35_x2.webp" style="left:277.2px;top:14704.3px;width:242.2px;height:34.5px" alt="" loading="lazy">
+<img class="im" src="assets/img/part2_img35_x2.webp" style="left:468.1px;top:14704.3px;width:242.2px;height:34.5px" alt="" loading="lazy">
+<img class="im" src="assets/img/part2_img20_x2.webp" style="left:22.4px;top:15167.2px;width:375.5px;height:283.2px" alt="" loading="lazy" data-lb="assets/img/part2_img20_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img21_x2.webp" style="left:22.4px;top:15504.5px;width:375.5px;height:273.8px" alt="" loading="lazy" data-lb="assets/img/part2_img21_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img22_x2.webp" style="left:422.2px;top:15167.2px;width:264.1px;height:434.8px" alt="" loading="lazy" data-lb="assets/img/part2_img22_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img24_x2.webp" style="left:419.2px;top:15613.0px;width:267.1px;height:330.5px" alt="" loading="lazy" data-lb="assets/img/part2_img24_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img25_x2.webp" style="left:23.6px;top:15823.2px;width:373.1px;height:475.3px" alt="" loading="lazy" data-lb="assets/img/part2_img25_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img26_x2.webp" style="left:419.4px;top:15954.5px;width:269.2px;height:344.0px" alt="" loading="lazy" data-lb="assets/img/part2_img26_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img27_x2.webp" style="left:24.8px;top:16468.2px;width:380.9px;height:335.1px" alt="" loading="lazy" data-lb="assets/img/part2_img27_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img28_x2.webp" style="left:420.7px;top:17174.8px;width:269.2px;height:310.6px" alt="" loading="lazy" data-lb="assets/img/part2_img28_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img29_x2.webp" style="left:420.7px;top:16468.2px;width:269.2px;height:359.0px" alt="" loading="lazy" data-lb="assets/img/part2_img29_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img30_x2.webp" style="left:420.7px;top:16836.8px;width:269.2px;height:328.5px" alt="" loading="lazy" data-lb="assets/img/part2_img30_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img31_x2.webp" style="left:23.1px;top:16812.2px;width:382.6px;height:476.9px" alt="" loading="lazy" data-lb="assets/img/part2_img31_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img32_x2.webp" style="left:-0.7px;top:16343.5px;width:312.1px;height:34.5px" alt="" loading="lazy">
+<img class="im" src="assets/img/part2_img35_x2.webp" style="left:277.2px;top:16343.5px;width:242.2px;height:34.5px" alt="" loading="lazy">
+<img class="im" src="assets/img/part2_img35_x2.webp" style="left:468.1px;top:16343.5px;width:242.2px;height:34.5px" alt="" loading="lazy">
+<img class="im" src="assets/img/part2_img36_x2.webp" style="left:420.9px;top:17495.0px;width:268.8px;height:382.6px" alt="" loading="lazy" data-lb="assets/img/part2_img36_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img37_x2.webp" style="left:23.1px;top:17993.5px;width:380.7px;height:469.8px" alt="" loading="lazy" data-lb="assets/img/part2_img37_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img38_x2.webp" style="left:23.1px;top:17691.5px;width:382.2px;height:292.3px" alt="" loading="lazy" data-lb="assets/img/part2_img38_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img39_x2.webp" style="left:420.9px;top:17887.3px;width:268.8px;height:353.8px" alt="" loading="lazy" data-lb="assets/img/part2_img39_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img40_x2.webp" style="left:23.1px;top:17295.5px;width:382.6px;height:382.6px" alt="" loading="lazy" data-lb="assets/img/part2_img40_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img41_x2.webp" style="left:421.5px;top:18356.4px;width:269.4px;height:107.8px" alt="" loading="lazy">
+<img class="im" src="assets/img/part2_img42_x2.webp" style="left:420.2px;top:18250.7px;width:269.5px;height:96.0px" alt="" loading="lazy">
+<img class="im" src="assets/img/part2_img43_x2.webp" style="left:29.8px;top:18572.9px;width:167.1px;height:167.1px" alt="" loading="lazy" data-lb="assets/img/part2_img43_x2.webp" role="button" tabindex="0">
+<img class="im" src="assets/img/part2_img44_x2.webp" style="left:210.8px;top:18652.9px;width:105.0px;height:93.5px" alt="" loading="lazy">
+<img class="im" src="assets/img/part2_img46_x2.webp" style="left:216.5px;top:18572.9px;width:97.5px;height:84.4px" alt="" loading="lazy">
+<img class="im" src="assets/img/nav/nav_design_x2.webp" style="left:7.0px;top:1024.0px;width:117.1px;height:103.0px" alt="" loading="lazy">
+<img class="im" src="assets/img/nav/nav_posters_x2.webp" style="left:274.0px;top:1035.0px;width:120.0px;height:79.7px" alt="" loading="lazy">
+<img class="im" src="assets/img/nav/nav_typography_x2.webp" style="left:462.0px;top:1035.0px;width:122.0px;height:87.0px" alt="" loading="lazy">
+<img class="im" src="assets/img/nav/nav_painting_x2.webp" style="left:15.0px;top:1191.0px;width:101.9px;height:93.0px" alt="" loading="lazy">
+<img class="im" src="assets/img/nav/nav_orders_x2.webp" style="left:282.0px;top:1199.0px;width:97.0px;height:77.4px" alt="" loading="lazy">
+<img class="im" src="assets/img/nav/nav_personal_x2.webp" style="left:469.0px;top:1174.0px;width:111.0px;height:101.7px" alt="" loading="lazy">
+<img class="im works" src="assets/img/typ/work07.webp" style="left:25.5px;top:11938.8px;width:403.4px;height:180.0px" alt="предмет промышленного дизайна" loading="lazy">
+<img class="im works" src="assets/img/typ/work03.webp" style="left:450.9px;top:11938.8px;width:234.6px;height:180.0px" alt="предмет промышленного дизайна" loading="lazy">
+<img class="im works" src="assets/img/typ/work05.webp" style="left:25.5px;top:12146.8px;width:217.3px;height:146.3px" alt="предмет промышленного дизайна" loading="lazy">
+<img class="im works" src="assets/img/typ/work06.webp" style="left:264.8px;top:12146.8px;width:256.6px;height:146.3px" alt="предмет промышленного дизайна" loading="lazy">
+<img class="im works" src="assets/img/typ/work04.webp" style="left:543.4px;top:12146.8px;width:142.1px;height:146.3px" alt="предмет промышленного дизайна" loading="lazy">
+<img class="im works" src="assets/img/typ/work02.webp" style="left:25.5px;top:12321.1px;width:452.3px;height:244.1px" alt="предмет промышленного дизайна" loading="lazy">
+<img class="im works" src="assets/img/typ/work01.webp" style="left:499.8px;top:12321.1px;width:185.7px;height:244.1px" alt="предмет промышленного дизайна" loading="lazy">
+<span class="ln" style="left:203.50px;top:87.00px;font-size:60.00px;color:#FFFFFF;font-family:'franklin-heavy-part1',sans-serif;">Портфолио</span>
+<span class="ln" style="left:65.30px;top:37.45px;font-size:24.00px;color:#FFFFFF;font-family:'franklin-medcond-part1',sans-serif;">Бурнашова Валентина</span>
+<span class="ln" style="left:150.80px;top:65.11px;font-size:18.00px;color:#FFFFFF;font-family:'franklin-medcond-part1',sans-serif;">графический дизайнер</span>
+<span class="ln" style="left:320.00px;top:432.31px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">Меня зовут Валентина, творческой деятельностью я</span>
+<span class="ln" style="left:320.00px;top:451.51px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">занимаюсь с 2018 года.</span>
+<span class="ln" style="left:320.00px;top:489.91px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">Четыре года я обучалась на художника-живописца в колледже,</span>
+<span class="ln" style="left:320.00px;top:509.11px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">где получила профессиональные навыки в рисунке и живописи.</span>
+<span class="ln" style="left:320.00px;top:547.51px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">После обучения я преподавала курсы рисунка и живописи для</span>
+<span class="ln" style="left:320.00px;top:566.71px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">поступающих, а также около двух лет занималась созданием</span>
+<span class="ln" style="left:320.00px;top:585.91px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">сюжетных и портретных иллюстраций. Сейчас я учусь на</span>
+<span class="ln" style="left:320.00px;top:605.11px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">третьем курсе МЭИ по направлению «Графический дизайн» и</span>
+<span class="ln" style="left:320.00px;top:624.31px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">продолжаю развиваться в сфере искусства и дизайна.</span>
+<span class="ln" style="left:23.40px;top:378.31px;font-size:48.00px;color:#FFFFFF;font-family:'franklin-medium-part1',sans-serif;">Мой путь</span>
+<span class="ln" style="left:29.00px;top:671.41px;font-size:48.00px;color:#FFFFFF;font-family:'franklin-medium-part1',sans-serif;">Образование</span>
+<span class="ln" style="left:29.00px;top:745.68px;font-size:21.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">2014-2018 Художественная школа</span>
+<span class="ln" style="left:29.00px;top:796.08px;font-size:21.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">2018-2022 Якутское художественное училище</span>
+<span class="ln" style="left:29.00px;top:821.28px;font-size:21.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">имени П.П Романова</span>
+<span class="ln" style="left:29.00px;top:871.68px;font-size:21.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">2024-2027 Национальный исследовательский</span>
+<span class="ln" style="left:31.40px;top:1376.69px;font-size:48.00px;color:#FFFFFF;font-family:'franklin-medcond-part1',sans-serif;">Дизайн проекты</span>
+<span class="ln" style="left:36.30px;top:9973.59px;font-size:48.00px;color:#FFFFFF;font-family:'franklin-medcond-part1',sans-serif;">Плакаты</span>
+<span class="ln" style="left:33.00px;top:1442.51px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">В своих учебных работах начиная со второго</span>
+<span class="ln" style="left:33.00px;top:1461.71px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">полугодия первого курса, я все больше</span>
+<span class="ln" style="left:33.00px;top:1480.91px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">связывала стилистику своих работ с родиной,</span>
+<span class="ln" style="left:33.00px;top:1500.11px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">где я выросла и жила всю ососзнанную жизнь.</span>
+<span class="ln" style="left:33.00px;top:1538.51px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">С каждым новым проектом и учебным семестром,</span>
+<span class="ln" style="left:33.00px;top:1557.71px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">я старалась показать аутентичность своего</span>
+<span class="ln" style="left:33.00px;top:1576.91px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">родного края, перенимая и визуализируя всю</span>
+<span class="ln" style="left:33.00px;top:1596.11px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">необыкновенность природы, праздников и</span>
+<span class="ln" style="left:33.00px;top:1615.31px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">творчества своего народа.</span>
+<span class="ln" style="left:39.00px;top:10031.81px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">Плакаты занимают большое место в моем творчестве,</span>
+<span class="ln" style="left:39.00px;top:10051.01px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">особенно приятно было делать плакаты по определенной</span>
+<span class="ln" style="left:39.00px;top:10070.21px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">стилистике, Модерн, Поп-арт, Швейцарская школа.</span>
+<span class="ln" style="left:39.00px;top:10108.61px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">Мой первый плакат во время обучения был связан</span>
+<span class="ln" style="left:39.00px;top:10127.81px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">непосредственно с родиной, темой плаката тогда был</span>
+<span class="ln" style="left:39.00px;top:10147.01px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">«год семьи в России», я решила взять за основу плаката</span>
+<span class="ln" style="left:39.00px;top:10166.21px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">известную картину якутского художника «о солнце!»</span>
+<span class="ln" style="left:39.00px;top:10185.41px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">Афанасия Мунхалова, эта графика первее всех пришла на</span>
+<span class="ln" style="left:39.00px;top:10204.61px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">ум своей самобытностью, семейным теплом и свободным</span>
+<span class="ln" style="left:39.00px;top:10223.81px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">духом.</span>
+<span class="ln" style="left:42.70px;top:325.31px;font-size:18.00px;color:#FFFFFF;font-family:'franklin-medcond-part1',sans-serif;">Дизайн-проекты       Плакаты       Типографика       Живопись       Заказы       Личные работы</span>
+<span class="ln" style="left:113.80px;top:1226.58px;font-size:21.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;"> Рисунок и живопись                    Заказы                        Личные работы</span>
+<span class="ln" style="left:118.40px;top:1065.58px;font-size:21.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">Дизайн-проекты                        Плакаты                       Типографика</span>
+<span class="ln" style="left:21.50px;top:1778.70px;font-size:24.00px;color:#0A0B0B;font-family:'franklin-heavy-part1',sans-serif;">Моделировка предмета - Кеды</span>
+<span class="ln" style="left:329.90px;top:1965.18px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Клеймо - тавро</span>
+<span class="ln" style="left:177.10px;top:1965.58px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Лигатура</span>
+<span class="ln" style="left:179.80px;top:2080.48px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Каллиграфический</span>
+<span class="ln" style="left:179.80px;top:2105.68px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">знак</span>
+<span class="ln" style="left:36.30px;top:1965.58px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Каллиграфия</span>
+<span class="ln" style="left:38.70px;top:2615.18px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Круговой орнамент</span>
+<span class="ln" style="left:229.60px;top:2615.18px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Сетчатый орнамент</span>
+<span class="ln" style="left:331.10px;top:2116.18px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Деформация</span>
+<span class="ln" style="left:41.30px;top:2831.38px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Пиктограмма</span>
+<span class="ln" style="left:37.50px;top:2453.38px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Эволюция</span>
+<span class="ln" style="left:73.60px;top:2571.78px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">1892               1916             1917             1936            2000</span>
+<span class="ln" style="left:483.70px;top:2614.98px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Герб</span>
+<span class="ln" style="left:543.00px;top:2281.28px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Метафора</span>
+<span class="ln" style="left:389.00px;top:3148.26px;font-size:18.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Инфографика</span>
+<span class="ln" style="left:389.00px;top:3182.65px;font-size:14.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Спортивная обувь, эпонимом является торговая марка</span>
+<span class="ln" style="left:389.00px;top:3199.45px;font-size:14.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Keds, запущенная американской фирмой U.S. Rubber в</span>
+<span class="ln" style="left:389.00px;top:3216.25px;font-size:14.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">1916 году[1]. Изначально создавались для занятий</span>
+<span class="ln" style="left:389.00px;top:3233.05px;font-size:14.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">спортом, впоследствии стали повседневной обувью.</span>
+<span class="ln" style="left:389.00px;top:3266.65px;font-size:14.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">В отличие от кроссовок и других видов</span>
+<span class="ln" style="left:389.00px;top:3283.45px;font-size:14.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">спортивной обуви, подошва кед изготавливается из</span>
+<span class="ln" style="left:389.00px;top:3300.25px;font-size:14.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">вулканизированной резины, а верхняя часть</span>
+<span class="ln" style="left:389.00px;top:3317.05px;font-size:14.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">выполнена как правило, из ткани, реже —</span>
+<span class="ln" style="left:389.00px;top:3333.85px;font-size:14.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">из кожи или эластичных искусственных</span>
+<span class="ln" style="left:389.00px;top:3350.65px;font-size:14.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">материалов.</span>
+<span class="ln" style="left:389.00px;top:3367.45px;font-size:14.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Высота классических кед — выше щиколотки, низкие</span>
+<span class="ln" style="left:389.00px;top:3384.25px;font-size:14.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">кеды часто фигурируют как «полукеды».</span>
+<span class="ln" style="left:36.90px;top:2281.18px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Ракурсное изображение</span>
+<span class="ln" style="left:501.00px;top:1866.18px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Трансформация</span>
+<span class="ln" style="left:371.10px;top:2864.88px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Иллюстрация</span>
+<span class="ln" style="left:389.50px;top:2926.95px;font-size:14.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Мягкие шнурки</span>
+<span class="ln" style="left:389.50px;top:2943.75px;font-size:14.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">из хлопка</span>
+<span class="ln" style="left:501.90px;top:3085.75px;font-size:14.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Подошва из</span>
+<span class="ln" style="left:501.90px;top:3102.55px;font-size:14.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">вулканизированной</span>
+<span class="ln" style="left:501.90px;top:3119.35px;font-size:14.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">резины</span>
+<span class="ln" style="left:600.60px;top:2943.85px;font-size:14.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Ткань из</span>
+<span class="ln" style="left:600.60px;top:2960.65px;font-size:14.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">европейской</span>
+<span class="ln" style="left:600.60px;top:2977.45px;font-size:14.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">замши</span>
+<span class="ln" style="left:32.80px;top:4610.88px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Буклет-реклама</span>
+<span class="ln" style="left:31.60px;top:4436.08px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Мерч</span>
+<span class="ln" style="left:504.50px;top:4079.08px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Сертификаты</span>
+<span class="ln" style="left:484.90px;top:3825.08px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Маскот</span>
+<span class="ln" style="left:16.10px;top:3625.90px;font-size:24.00px;color:#392F2C;font-family:'franklin-heavy-part1',sans-serif;">Дизайн-проект фирменного стиля</span>
+<span class="ln" style="left:16.10px;top:3654.70px;font-size:24.00px;color:#392F2C;font-family:'franklin-heavy-part1',sans-serif;">туристической базы отдыха «Муома»</span>
+<span class="ln" style="left:14.90px;top:4079.08px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Деловая документация</span>
+<span class="ln" style="left:15.80px;top:3686.48px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Логотипы</span>
+<span class="ln" style="left:22.90px;top:3905.48px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Цветовая палитра</span>
+<span class="ln" style="left:263.50px;top:3825.38px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Орнамент</span>
+<span class="ln" style="left:32.60px;top:5053.40px;font-size:24.00px;color:#292E25;font-family:'franklin-heavy-part1',sans-serif;">Дизайн-проект магазины</span>
+<span class="ln" style="left:32.60px;top:5082.20px;font-size:24.00px;color:#292E25;font-family:'franklin-heavy-part1',sans-serif;">ручных изделий «Олонхо»</span>
+<span class="ln" style="left:36.80px;top:7960.98px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Карта-буклет мероприятия</span>
+<span class="ln" style="left:36.30px;top:8577.78px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Карта-панель мероприятия</span>
+<span class="ln" style="left:237.60px;top:9700.33px;font-size:10.97px;color:#DAEBDE;font-family:'mipgost-part1',sans-serif;">Место проведения:</span>
+<span class="ln" style="left:246.80px;top:9713.53px;font-size:10.97px;color:#DAEBDE;font-family:'mipgost-part1',sans-serif;">Мест. Ус-Хатын</span>
+<span class="ln" style="left:242.20px;top:9726.73px;font-size:10.97px;color:#DAEBDE;font-family:'mipgost-part1',sans-serif;">Даты проведения:</span>
+<span class="ln" style="left:265.40px;top:9739.83px;font-size:10.97px;color:#DAEBDE;font-family:'mipgost-part1',sans-serif;">22-24 июня</span>
+<span class="ln" style="left:38.40px;top:9029.48px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Указатели</span>
+<span class="ln" style="left:41.40px;top:9462.55px;font-size:21.00px;color:#1D1D1B;font-family:'courier-part1',sans-serif;">Рекламные плакаты</span>
+<span class="ln" style="left:29.60px;top:7236.77px;font-size:20.00px;color:#332215;font-family:'franklin-heavy-part1',sans-serif;">Дизайн-проект навигационной системы национального</span>
+<span class="ln" style="left:29.60px;top:7260.77px;font-size:20.00px;color:#332215;font-family:'franklin-heavy-part1',sans-serif;">праздника Республики Саха (Якутия) «Ысыах</span>
+<span class="ln" style="left:29.60px;top:7284.77px;font-size:20.00px;color:#332215;font-family:'franklin-heavy-part1',sans-serif;">Туймаады»</span>
+<span class="ln" style="left:520.50px;top:7284.63px;font-size:15.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Темный оливково-коричневый</span>
+<span class="ln" style="left:519.70px;top:7393.63px;font-size:15.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Гейнсборо аквамарин</span>
+<span class="ln" style="left:520.30px;top:7504.63px;font-size:15.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Умеренно желтый</span>
+<span class="ln" style="left:81.30px;top:7700.71px;font-size:8.16px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Национальный праздник</span>
+<span class="ln" style="left:94.70px;top:7710.51px;font-size:8.16px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">встречи лета</span>
+<span class="ln" style="left:90.60px;top:7728.08px;font-size:6.41px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">местность Ус Хатын</span>
+<span class="ln" style="left:80.70px;top:7735.78px;font-size:6.41px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">даты проведения 28-29 июня</span>
+<span class="ln" style="left:319.20px;top:7623.14px;font-size:5.83px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Организторы: Окружная администрация города Якутка</span>
+<span class="ln" style="left:319.20px;top:7630.14px;font-size:5.83px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Адрес: пр. Ленина, 14-15,</span>
+<span class="ln" style="left:319.20px;top:7637.14px;font-size:5.83px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Якутск, Респ. Саха (Якутия), Россия, 677000</span>
+<span class="ln" style="left:71.80px;top:7795.83px;font-size:12.30px;color:#3C2E27;font-family:'mipgost-part1',sans-serif;">С ПРАЗДНИКОМ ЛЕТА!</span>
+<span class="ln" style="left:66.30px;top:7810.63px;font-size:12.30px;color:#3C2E27;font-family:'mipgost-part1',sans-serif;">С ЫСЫАХОМ ТУЙМААДЫ!</span>
+<span class="ln" style="left:35.00px;top:7559.05px;font-size:21.00px;color:#1D1D1B;font-family:'courier-part1',sans-serif;">Деловая документация</span>
+<span class="ln" style="left:40.80px;top:7316.98px;font-size:21.00px;color:#1D1D1B;font-family:'mipgost-part1',sans-serif;">Пиктограмма</span>
+<span class="ln" style="left:29.00px;top:896.88px;font-size:21.00px;color:#FFFFFF;font-family:'mipgost-part1',sans-serif;">институт «МЭИ»</span>
+<span class="ln" style="left:36.00px;top:11438.19px;font-size:48.00px;color:#FFFFFF;font-family:'franklin-medcond-part2',sans-serif;">Типографика</span>
+<span class="ln" style="left:37.70px;top:13240.39px;font-size:48.00px;color:#FFFFFF;font-family:'franklin-medcond-part2',sans-serif;">Рисунок и живопись</span>
+<span class="ln" style="left:39.20px;top:14758.59px;font-size:48.00px;color:#FFFFFF;font-family:'franklin-medcond-part2',sans-serif;">Заказы</span>
+<span class="ln" style="left:37.00px;top:11500.88px;font-size:21.00px;color:#FFFFFF;font-family:'mipgost-part2',sans-serif;">Созданные шрифты</span>
+<span class="ln" style="left:37.00px;top:11551.28px;font-size:21.00px;color:#FFFFFF;font-family:'mipgost-part2',sans-serif;">Предметы промышленного дизайна</span>
+<span class="ln" style="left:37.00px;top:11601.68px;font-size:21.00px;color:#FFFFFF;font-family:'mipgost-part2',sans-serif;">Анатомия шрифта</span>
+<span class="ln" style="left:39.80px;top:13325.51px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part2',sans-serif;">Большинство моих работ</span>
+<span class="ln" style="left:39.80px;top:13344.71px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part2',sans-serif;">были написаны на малой</span>
+<span class="ln" style="left:39.80px;top:13363.91px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part2',sans-serif;">родине, на тот момент я</span>
+<span class="ln" style="left:39.80px;top:13383.11px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part2',sans-serif;">училась в колледже с</span>
+<span class="ln" style="left:39.80px;top:13402.31px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part2',sans-serif;">направлением «Станковая</span>
+<span class="ln" style="left:39.80px;top:13421.51px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part2',sans-serif;">живопись».</span>
+<span class="ln" style="left:39.80px;top:13459.91px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part2',sans-serif;">В моих работах чаще всего</span>
+<span class="ln" style="left:39.80px;top:13479.11px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part2',sans-serif;">прослеживается мой быт на</span>
+<span class="ln" style="left:39.80px;top:13498.31px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part2',sans-serif;">тот момент, зарисовки семьи</span>
+<span class="ln" style="left:39.80px;top:13517.51px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part2',sans-serif;">и родных мест.</span>
+<span class="ln" style="left:44.60px;top:14823.21px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part2',sans-serif;">Начиная с 2023 года, после</span>
+<span class="ln" style="left:44.60px;top:14842.41px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part2',sans-serif;">колледжа я решила сменить</span>
+<span class="ln" style="left:44.60px;top:14861.61px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part2',sans-serif;">направление, выбрала более</span>
+<span class="ln" style="left:44.60px;top:14880.81px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part2',sans-serif;">удобный вид творчества -</span>
+<span class="ln" style="left:44.60px;top:14900.01px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part2',sans-serif;">диджитал иллсютрации.</span>
+<span class="ln" style="left:44.60px;top:14938.41px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part2',sans-serif;">Освоившись в такой</span>
+<span class="ln" style="left:44.60px;top:14957.61px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part2',sans-serif;">программе как «procreate», я</span>
+<span class="ln" style="left:44.60px;top:14976.81px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part2',sans-serif;">врезалась в потолок, и</span>
+<span class="ln" style="left:44.60px;top:14996.01px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part2',sans-serif;">решила идти дальше, на</span>
+<span class="ln" style="left:44.60px;top:15015.21px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part2',sans-serif;">путь дизайна и освоить</span>
+<span class="ln" style="left:44.60px;top:15034.41px;font-size:16.00px;color:#FFFFFF;font-family:'mipgost-part2',sans-serif;">более сложные программы</span>
+<span class="ln" style="left:24.80px;top:16396.19px;font-size:48.00px;color:#FFFFFF;font-family:'franklin-medcond-part2',sans-serif;">Личные работы</span>
+<span class="ln" style="left:21.40px;top:11822.39px;font-size:23.90px;color:#FFFFFF;font-family:'franklin-heavy-part2',sans-serif;">Предметы промышленного дизайна</span>
+<span class="ln" style="left:46.00px;top:12684.70px;font-size:24.00px;color:#FFFFFF;font-family:'franklin-heavy-part2',sans-serif;">Шрифты</span>
+<span class="ln" style="left:41.60px;top:13652.48px;font-size:16.00px;color:#FFFFFF;font-family:'courier-part2',sans-serif;">Зарисовки</span>
+<span class="ln" style="left:41.60px;top:13671.68px;font-size:16.00px;color:#FFFFFF;font-family:'courier-part2',sans-serif;">сепией</span>
+<span class="ln" style="left:41.60px;top:13690.88px;font-size:16.00px;color:#FFFFFF;font-family:'courier-part2',sans-serif;">моих</span>
+<span class="ln" style="left:41.60px;top:13710.08px;font-size:16.00px;color:#FFFFFF;font-family:'courier-part2',sans-serif;">родных</span>
+<span class="ln" style="left:41.60px;top:13729.28px;font-size:16.00px;color:#FFFFFF;font-family:'courier-part2',sans-serif;">сестер и</span>
+<span class="ln" style="left:41.60px;top:13748.48px;font-size:16.00px;color:#FFFFFF;font-family:'courier-part2',sans-serif;">мамы</span>
+<span class="ln" style="left:42.30px;top:13855.08px;font-size:16.00px;color:#FFFFFF;font-family:'courier-part2',sans-serif;">Набросок</span>
+<span class="ln" style="left:42.30px;top:13874.28px;font-size:16.00px;color:#FFFFFF;font-family:'courier-part2',sans-serif;">моей</span>
+<span class="ln" style="left:42.30px;top:13893.48px;font-size:16.00px;color:#FFFFFF;font-family:'courier-part2',sans-serif;">близкой</span>
+<span class="ln" style="left:42.30px;top:13912.68px;font-size:16.00px;color:#FFFFFF;font-family:'courier-part2',sans-serif;">подруги</span>
+<span class="ln" style="left:34.10px;top:14463.38px;font-size:16.00px;color:#FFFFFF;font-family:'courier-part2',sans-serif;">Несколько</span>
+<span class="ln" style="left:34.10px;top:14482.58px;font-size:16.00px;color:#FFFFFF;font-family:'courier-part2',sans-serif;">рисунков</span>
+<span class="ln" style="left:34.10px;top:14501.78px;font-size:16.00px;color:#FFFFFF;font-family:'courier-part2',sans-serif;">и этюд во</span>
+<span class="ln" style="left:34.10px;top:14520.98px;font-size:16.00px;color:#FFFFFF;font-family:'courier-part2',sans-serif;">время</span>
+<span class="ln" style="left:34.10px;top:14540.18px;font-size:16.00px;color:#FFFFFF;font-family:'courier-part2',sans-serif;">плэнерной</span>
+<span class="ln" style="left:34.10px;top:14559.38px;font-size:16.00px;color:#FFFFFF;font-family:'courier-part2',sans-serif;">практики</span>
+<span class="ln" style="left:34.10px;top:14578.58px;font-size:16.00px;color:#FFFFFF;font-family:'courier-part2',sans-serif;">в</span>
+<span class="ln" style="left:34.10px;top:14597.78px;font-size:16.00px;color:#FFFFFF;font-family:'courier-part2',sans-serif;">колледже</span>
+<span class="ln" style="left:416.40px;top:14051.98px;font-size:16.00px;color:#FFFFFF;font-family:'courier-part2',sans-serif;">Натюрморт граф. живописи</span>
+<span class="ln" style="left:142.90px;top:14052.18px;font-size:16.00px;color:#FFFFFF;font-family:'courier-part2',sans-serif;">Холст, масло. заказ</span>
+<span class="ln" style="left:23.10px;top:18501.39px;font-size:48.00px;color:#FFFFFF;font-family:'franklin-medcond-part2',sans-serif;">Мои контакты:</span>
+<span class="ln" style="left:337.80px;top:18586.38px;font-size:16.00px;color:#FFFFFF;font-family:'courier-part2',sans-serif;">Бурнашова Валентина</span>
+<span class="ln" style="left:337.80px;top:18605.58px;font-size:16.00px;color:#FFFFFF;font-family:'courier-part2',sans-serif;">WhatsApp +7(914)108 27 60</span>
+<span class="ln" style="left:337.80px;top:18624.78px;font-size:16.00px;color:#FFFFFF;font-family:'courier-part2',sans-serif;">Telegram @valentinQis</span>
+<span class="ln" style="left:337.80px;top:18643.98px;font-size:16.00px;color:#FFFFFF;font-family:'courier-part2',sans-serif;">Mail bvalentinka778@mail.ru</span>
+<div class="patch" style="left:144.0px;top:414.0px;width:27.0px;height:27.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-0px -0px"></div>
+<div class="patch" style="left:81.0px;top:702.0px;width:27.0px;height:27.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-27px -0px"></div>
+<div class="patch" style="left:189.0px;top:1413.0px;width:27.0px;height:27.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-54px -0px"></div>
+<div class="patch" style="left:0.0px;top:2034.0px;width:27.0px;height:72.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-81px -0px"></div>
+<div class="patch" style="left:162.0px;top:2079.0px;width:27.0px;height:54.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-108px -0px"></div>
+<div class="patch" style="left:216.0px;top:2088.0px;width:54.0px;height:36.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-135px -0px"></div>
+<div class="patch" style="left:684.0px;top:2151.0px;width:27.0px;height:54.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-189px -0px"></div>
+<div class="patch" style="left:324.0px;top:2952.0px;width:27.0px;height:90.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-216px -0px"></div>
+<div class="patch" style="left:0.0px;top:3024.0px;width:54.0px;height:27.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-243px -0px"></div>
+<div class="patch" style="left:387.0px;top:3627.0px;width:27.0px;height:27.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-297px -0px"></div>
+<div class="patch" style="left:423.0px;top:3654.0px;width:36.0px;height:27.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-324px -0px"></div>
+<div class="patch" style="left:297.0px;top:5049.0px;width:36.0px;height:36.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-360px -0px"></div>
+<div class="patch" style="left:459.0px;top:5463.0px;width:63.0px;height:36.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-396px -0px"></div>
+<div class="patch" style="left:531.0px;top:7236.0px;width:45.0px;height:27.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-459px -0px"></div>
+<div class="patch" style="left:450.0px;top:7254.0px;width:27.0px;height:36.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-504px -0px"></div>
+<div class="patch" style="left:207.0px;top:7929.0px;width:27.0px;height:27.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-531px -0px"></div>
+<div class="patch" style="left:234.0px;top:9459.0px;width:27.0px;height:27.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-558px -0px"></div>
+<div class="patch" style="left:207.0px;top:11430.0px;width:486.0px;height:333.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-585px -0px"></div>
+<div class="patch" style="left:432.0px;top:11610.0px;width:72.0px;height:27.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-1071px -0px"></div>
+<div class="patch" style="left:270.0px;top:11664.0px;width:54.0px;height:36.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-1143px -0px"></div>
+<div class="patch" style="left:351.0px;top:11673.0px;width:27.0px;height:27.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-1197px -0px"></div>
+<div class="patch" style="left:369.0px;top:11673.0px;width:27.0px;height:27.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-1224px -0px"></div>
+<div class="patch" style="left:396.0px;top:11673.0px;width:27.0px;height:27.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-1251px -0px"></div>
+<div class="patch" style="left:414.0px;top:11673.0px;width:27.0px;height:27.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-1278px -0px"></div>
+<div class="patch" style="left:99.0px;top:13275.0px;width:27.0px;height:27.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-1305px -0px"></div>
+<div class="patch" style="left:99.0px;top:13725.0px;width:27.0px;height:27.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-1332px -0px"></div>
+<div class="patch" style="left:288.0px;top:14049.0px;width:45.0px;height:27.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-1359px -0px"></div>
+<div class="patch" style="left:549.0px;top:18603.0px;width:27.0px;height:27.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-1404px -0px"></div>
+<div class="patch" style="left:522.0px;top:18621.0px;width:27.0px;height:27.0px;background-image:url(assets/img/sprite/sheet_0.jpg);background-size:1500px 1500px;background-position:-1431px -0px"></div>
+<a class="navbtn" href="#design" data-target="design" style="left:14px;top:1015px;width:224px;height:115px" aria-label="design"></a><a class="navbtn" href="#posters" data-target="posters" style="left:252px;top:1015px;width:165px;height:115px" aria-label="posters"></a><a class="navbtn" href="#typography" data-target="typography" style="left:457px;top:1015px;width:207px;height:115px" aria-label="typography"></a><a class="navbtn" href="#painting" data-target="painting" style="left:14px;top:1175px;width:246px;height:120px" aria-label="painting"></a><a class="navbtn" href="#orders" data-target="orders" style="left:252px;top:1175px;width:165px;height:120px" aria-label="orders"></a><a class="navbtn" href="#personal" data-target="personal" style="left:457px;top:1175px;width:224px;height:120px" aria-label="personal"></a>
+</div></div>
+
+<div class="pf-progress" id="pf-progress"></div>
+
+<button class="pf-pay pf-pay-float" id="pf-pay-float" type="button" data-pay-open aria-haspopup="dialog" aria-controls="pf-paydlg" title="Контактная информация">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.3 8.3 0 0 1-12 7.4L3.5 20.5l1.5-4.9a8.3 8.3 0 1 1 15.5-4z"/><path d="M8.4 10.2h7.2M8.4 13.4h4.6"/></svg>
+  <span>Контактная информация</span>
+</button>
+
+<header class="pf-bar" id="pf-bar">
+  <a class="pf-brand" href="#" data-jump="top">
+    <span class="pf-mark">БВ</span>
+    <span>
+      <span class="pf-brand-name">Бурнашова Валентина</span>
+      <span class="pf-brand-sub">Портфолио</span>
+    </span>
+  </a>
+  <nav class="pf-nav" id="pf-nav"><a href="#" data-jump="design">Дизайн</a><a href="#" data-jump="posters">Плакаты</a><a href="#" data-jump="typography">Типографика</a><a href="#" data-jump="painting">Живопись</a><a href="#" data-jump="orders">Заказы</a><a href="#" data-jump="personal">Личное</a></nav>
+  <span class="pf-bar-end">
+    <button class="pf-pay pf-pay-bar" type="button" data-pay-open aria-haspopup="dialog" aria-controls="pf-paydlg" aria-label="Контактная информация" title="Контактная информация">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.3 8.3 0 0 1-12 7.4L3.5 20.5l1.5-4.9a8.3 8.3 0 1 1 15.5-4z"/><path d="M8.4 10.2h7.2M8.4 13.4h4.6"/></svg>
+      <span>Контактная информация</span>
+    </button>
+    <button class="pf-up" type="button" data-jump="top" aria-label="Наверх" title="Наверх">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
+  </span>
+</header>
+
+<nav class="pf-rail" id="pf-rail" aria-label="Разделы"><button type="button" data-jump="top" aria-label="Обложка"></button><button type="button" data-jump="design" aria-label="Дизайн"></button><button type="button" data-jump="posters" aria-label="Плакаты"></button><button type="button" data-jump="typography" aria-label="Типографика"></button><button type="button" data-jump="painting" aria-label="Живопись"></button><button type="button" data-jump="orders" aria-label="Заказы"></button><button type="button" data-jump="personal" aria-label="Личное"></button><span class="pf-rail-label" id="pf-rail-label">Обложка</span></nav>
+
+<div class="pf-zoom" role="group" aria-label="Масштаб">
+  <button type="button" id="pf-zoom-out" aria-label="Уменьшить">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+  </button>
+  <output id="pf-zoom-out-val">100%</output>
+  <button type="button" id="pf-zoom-in" aria-label="Увеличить">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+</div>
+
+<div class="pf-hint" id="pf-hint">Нажмите на работу, чтобы рассмотреть</div>
+
+<div class="pf-lb" id="pf-lb" role="dialog" aria-modal="true" aria-label="Просмотр работы">
+  <figure class="pf-lb-fig">
+    <img class="pf-lb-img" id="pf-lb-img" alt="">
+    <figcaption class="pf-lb-bar">
+      <span class="pf-lb-sec" id="pf-lb-sec"></span>
+      <span class="pf-lb-count" id="pf-lb-count"></span>
+    </figcaption>
+  </figure>
+  <button class="pf-lb-btn pf-lb-close" type="button" id="pf-lb-close" aria-label="Закрыть">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <button class="pf-lb-btn pf-lb-prev" type="button" id="pf-lb-prev" aria-label="Предыдущая работа">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button class="pf-lb-btn pf-lb-next" type="button" id="pf-lb-next" aria-label="Следующая работа">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+</div>
+
+<div class="pf-paydlg" id="pf-paydlg" role="dialog" aria-modal="true" aria-labelledby="pf-pay-title">
+  <div class="pf-paycard">
+    <button class="pf-payx" type="button" id="pf-pay-x" aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="pf-payhead">
+      <span class="pf-payemblem" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6a8.3 8.3 0 0 1-12 7.4L3.5 20.5l1.5-4.9a8.3 8.3 0 1 1 15.5-4z"/><path d="M8.4 10.2h7.2M8.4 13.4h4.6"/></svg>
+      </span>
+      <span>
+        <span class="pf-paykicker">Связь со мной</span>
+        <span class="pf-paytitle" id="pf-pay-title">Контактная информация</span>
+      </span>
+    </div>
+    <div class="pf-tabs" id="pf-tabs" role="tablist" aria-label="Разделы" data-tab="contacts">
+      <button type="button" role="tab" id="pf-tab-contacts" aria-controls="pf-pane-contacts" aria-selected="true">Контакты</button>
+      <button type="button" role="tab" id="pf-tab-details" aria-controls="pf-pane-details" aria-selected="false" tabindex="-1">Реквизиты</button>
+    </div>
+    <div class="pf-tabpane" id="pf-pane-contacts" role="tabpanel" aria-labelledby="pf-tab-contacts">
+      <p class="pf-paywho">Бурнашова Валентина</p>
+      <div class="pf-payrows">
+        <a class="pf-payrow" href="https://wa.me/79141082760" target="_blank" rel="noopener noreferrer">
+          <span><span class="pf-payrow-lab">WhatsApp</span><span class="pf-payrow-val">+7 (914) 108 27 60</span></span>
+          <span class="pf-payrow-ic" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg>
+          </span>
+        </a>
+        <a class="pf-payrow" href="https://t.me/valentinQis" target="_blank" rel="noopener noreferrer">
+          <span><span class="pf-payrow-lab">Telegram</span><span class="pf-payrow-val">@valentinQis</span></span>
+          <span class="pf-payrow-ic" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg>
+          </span>
+        </a>
+        <a class="pf-payrow" href="mailto:bvalentinka778@mail.ru">
+          <span><span class="pf-payrow-lab">Mail</span><span class="pf-payrow-val is-mail">bvalentinka778@mail.ru</span></span>
+          <span class="pf-payrow-ic" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 16.5l9-9M9 7.5h7.5V15"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+    <div class="pf-tabpane" id="pf-pane-details" role="tabpanel" aria-labelledby="pf-tab-details" hidden>
+      <div class="pf-payrows">
+        <button class="pf-payrow" type="button" data-copy="40817810553300123456">
+          <span><span class="pf-payrow-lab">Счёт получателя</span><span class="pf-payrow-num">4081 7810 5533 0012 3456</span></span>
+          <span class="pf-payrow-ic" aria-hidden="true">
+            <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.6a2.1 2.1 0 0 0-2.1-2.1H6.6a2.1 2.1 0 0 0-2.1 2.1v6.8a2.1 2.1 0 0 0 2.1 2.1h1.9"/></svg>
+            <svg class="ic-ok" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </span>
+          <span class="pf-sr" aria-live="polite"></span>
+        </button>
+        <button class="pf-payrow" type="button" data-copy="30101810553300123456">
+          <span><span class="pf-payrow-lab">Корреспондентский счёт</span><span class="pf-payrow-num">3010 1810 5533 0012 3456</span></span>
+          <span class="pf-payrow-ic" aria-hidden="true">
+            <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.6a2.1 2.1 0 0 0-2.1-2.1H6.6a2.1 2.1 0 0 0-2.1 2.1v6.8a2.1 2.1 0 0 0 2.1 2.1h1.9"/></svg>
+            <svg class="ic-ok" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </span>
+          <span class="pf-sr" aria-live="polite"></span>
+        </button>
+        <button class="pf-payrow" type="button" data-copy="044525553">
+          <span><span class="pf-payrow-lab">БИК</span><span class="pf-payrow-num">044 525 553</span></span>
+          <span class="pf-payrow-ic" aria-hidden="true">
+            <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.2"/><path d="M15.5 8.5V6.6a2.1 2.1 0 0 0-2.1-2.1H6.6a2.1 2.1 0 0 0-2.1 2.1v6.8a2.1 2.1 0 0 0 2.1 2.1h1.9"/></svg>
+            <svg class="ic-ok" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </span>
+          <span class="pf-sr" aria-live="polite"></span>
+        </button>
+      </div>
+      <p class="pf-paynote">Нажмите на строку, чтобы скопировать номер</p>
+    </div>
+  </div>
+</div>
+
+<script>
+
+(function(){
+  var W = 711, H = 18779;
+  var BANDS = [{"y0": 0, "y1": 1766, "c": "#392E2C"}, {"y0": 1766, "y1": 2196, "c": "#FFEEAA"}, {"y0": 2196, "y1": 3046, "c": "#EEEBE4"}, {"y0": 3046, "y1": 3599, "c": "#FAC950"}, {"y0": 3599, "y1": 5041, "c": "#EEEBE4"}, {"y0": 5041, "y1": 7215, "c": "#ECE4DB"}, {"y0": 7215, "y1": 9915, "c": "#DDDCC9"}, {"y0": 9915, "y1": 11361, "c": "#392E2C"}, {"y0": 11361, "y1": 18779, "c": "#3A2F2C"}];
+  var SECTIONS = [{"id": "top", "name": "Обложка", "y": 0}, {"id": "design", "name": "Дизайн", "y": 1368}, {"id": "posters", "name": "Плакаты", "y": 9972}, {"id": "typography", "name": "Типографика", "y": 11433}, {"id": "painting", "name": "Живопись", "y": 13234}, {"id": "orders", "name": "Заказы", "y": 14752}, {"id": "personal", "name": "Личное", "y": 16389}];
+  var GALLERY = [{"src": "assets/img/part1_img96_x2.webp", "y": 3702.0, "w": 219.9, "h": 114.6}, {"src": "assets/img/part1_img91_x2.webp", "y": 3846.0, "w": 161.6, "h": 122.1}, {"src": "assets/img/part1_img93_x2.webp", "y": 3925.0, "w": 203.1, "h": 126.7}, {"src": "assets/img/part1_img87_x2.webp", "y": 4095.0, "w": 352.8, "h": 345.6}, {"src": "assets/img/part1_img89_x2.webp", "y": 4105.0, "w": 201.0, "h": 314.8}, {"src": "assets/img/part1_img81_x2.webp", "y": 4108.0, "w": 238.0, "h": 296.0}, {"src": "assets/img/part1_img84_x2.webp", "y": 4395.0, "w": 206.2, "h": 275.3}, {"src": "assets/img/part1_img82_x2.webp", "y": 4418.0, "w": 174.9, "h": 228.5}, {"src": "assets/img/part1_img83_x2.webp", "y": 4423.0, "w": 186.9, "h": 218.6}, {"src": "assets/img/part1_img72_x2.webp", "y": 4589.7, "w": 388.0, "h": 301.0}, {"src": "assets/img/part1_img75_x2.webp", "y": 4590.0, "w": 383.8, "h": 294.9}, {"src": "assets/img/part1_img78_x2.webp", "y": 4599.1, "w": 250.5, "h": 439.2}, {"src": "assets/img/part1_img74_x2.webp", "y": 4627.8, "w": 309.4, "h": 219.3}, {"src": "assets/img/part1_img79_x2.webp", "y": 4636.0, "w": 170.6, "h": 364.3}, {"src": "assets/img/part1_img71_x2.webp", "y": 4738.0, "w": 387.9, "h": 298.8}, {"src": "assets/img/part1_img76_x2.webp", "y": 4775.4, "w": 309.4, "h": 219.3}, {"src": "assets/img/part1_img114_x2.webp", "y": 5070.0, "w": 266.9, "h": 371.3}, {"src": "assets/img/part1_img104_x2.webp", "y": 5311.1, "w": 171.9, "h": 362.4}, {"src": "assets/img/part1_img102_x2.webp", "y": 5328.0, "w": 222.8, "h": 324.3}, {"src": "assets/img/part1_img103_x2.webp", "y": 5346.0, "w": 213.9, "h": 317.3}, {"src": "assets/img/part1_img109_x2.webp", "y": 5472.0, "w": 158.2, "h": 200.3}, {"src": "assets/img/part1_img113_x2.webp", "y": 5775.5, "w": 523.3, "h": 261.7}, {"src": "assets/img/part1_img115_x2.webp", "y": 6079.0, "w": 292.0, "h": 287.5}, {"src": "assets/img/part1_img118_x2.webp", "y": 6084.0, "w": 351.9, "h": 277.0}, {"src": "assets/img/part1_img120_x2.webp", "y": 6441.0, "w": 343.2, "h": 291.0}, {"src": "assets/img/part1_img111_x2.webp", "y": 6479.0, "w": 185.8, "h": 277.6}, {"src": "assets/img/part1_img119_x2.webp", "y": 6851.0, "w": 354.8, "h": 293.3}, {"src": "assets/img/part1_img112_x2.webp", "y": 6876.0, "w": 188.4, "h": 295.0}, {"src": "assets/img/pdfcrop/part1_002.png", "y": 9972.0, "w": 270.0, "h": 333.0}, {"src": "assets/img/part1_img29_x2.webp", "y": 10376.0, "w": 212.1, "h": 299.9}, {"src": "assets/img/part1_img32_x2.webp", "y": 10376.0, "w": 211.9, "h": 300.0}, {"src": "assets/img/part1_img31_x2.webp", "y": 10376.8, "w": 211.0, "h": 298.4}, {"src": "assets/img/part1_img34_x2.webp", "y": 10711.3, "w": 210.9, "h": 298.7}, {"src": "assets/img/part1_img33_x2.webp", "y": 10713.0, "w": 203.2, "h": 297.0}, {"src": "assets/img/part1_img36_x2.webp", "y": 10713.0, "w": 169.7, "h": 297.0}, {"src": "assets/img/part1_img28_x2.webp", "y": 11046.0, "w": 210.7, "h": 298.0}, {"src": "assets/img/part1_img30_x2.webp", "y": 11047.0, "w": 209.0, "h": 295.6}, {"src": "assets/img/part1_img37_x2.webp", "y": 11047.0, "w": 210.0, "h": 294.0}, {"src": "assets/img/part2_img02_x2.webp", "y": 12760.2, "w": 496.4, "h": 148.2}, {"src": "assets/img/part2_img00_x2.webp", "y": 13321.5, "w": 466.5, "h": 239.4}, {"src": "assets/img/part2_img07_x2.webp", "y": 13645.2, "w": 149.0, "h": 191.8}, {"src": "assets/img/part2_img10_x2.webp", "y": 13645.7, "w": 157.5, "h": 190.7}, {"src": "assets/img/part2_img08_x2.webp", "y": 13838.3, "w": 162.9, "h": 194.6}, {"src": "assets/img/part2_img09_x2.webp", "y": 13844.2, "w": 264.3, "h": 185.4}, {"src": "assets/img/part2_img15_x2.webp", "y": 14076.8, "w": 266.0, "h": 359.7}, {"src": "assets/img/part2_img13_x2.webp", "y": 14077.8, "w": 247.0, "h": 357.2}, {"src": "assets/img/part2_img14_x2.webp", "y": 14455.8, "w": 291.9, "h": 201.6}, {"src": "assets/img/part2_img16_x2.webp", "y": 14456.8, "w": 260.6, "h": 198.7}, {"src": "assets/img/part2_img01_x2.webp", "y": 14762.2, "w": 427.6, "h": 318.0}, {"src": "assets/img/part2_img20_x2.webp", "y": 15167.2, "w": 375.5, "h": 283.2}, {"src": "assets/img/part2_img22_x2.webp", "y": 15167.2, "w": 264.1, "h": 434.8}, {"src": "assets/img/part2_img21_x2.webp", "y": 15504.5, "w": 375.5, "h": 273.8}, {"src": "assets/img/part2_img24_x2.webp", "y": 15613.0, "w": 267.1, "h": 330.5}, {"src": "assets/img/part2_img25_x2.webp", "y": 15823.2, "w": 373.1, "h": 475.3}, {"src": "assets/img/part2_img26_x2.webp", "y": 15954.5, "w": 269.2, "h": 344.0}, {"src": "assets/img/part2_img27_x2.webp", "y": 16468.2, "w": 380.9, "h": 335.1}, {"src": "assets/img/part2_img29_x2.webp", "y": 16468.2, "w": 269.2, "h": 359.0}, {"src": "assets/img/part2_img31_x2.webp", "y": 16812.2, "w": 382.6, "h": 476.9}, {"src": "assets/img/part2_img30_x2.webp", "y": 16836.8, "w": 269.2, "h": 328.5}, {"src": "assets/img/part2_img28_x2.webp", "y": 17174.8, "w": 269.2, "h": 310.6}, {"src": "assets/img/part2_img40_x2.webp", "y": 17295.5, "w": 382.6, "h": 382.6}, {"src": "assets/img/part2_img36_x2.webp", "y": 17495.0, "w": 268.8, "h": 382.6}, {"src": "assets/img/part2_img38_x2.webp", "y": 17691.5, "w": 382.2, "h": 292.3}, {"src": "assets/img/part2_img39_x2.webp", "y": 17887.3, "w": 268.8, "h": 353.8}, {"src": "assets/img/part2_img37_x2.webp", "y": 17993.5, "w": 380.7, "h": 469.8}, {"src": "assets/img/part2_img43_x2.webp", "y": 18572.9, "w": 167.1, "h": 167.1}];
+
+  var artboard = document.getElementById('artboard');
+  var viewport = document.getElementById('viewport');
+  var body = document.body;
+  var progress = document.getElementById('pf-progress');
+  var bar = document.getElementById('pf-bar');
+  var hint = document.getElementById('pf-hint');
+  var railLabel = document.getElementById('pf-rail-label');
+  var railBtns = Array.prototype.slice.call(document.querySelectorAll('#pf-rail button'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('#pf-nav a'));
+  var zoomOutVal = document.getElementById('pf-zoom-out-val');
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var scale = 1;
+  var baseScale = 1;
+  var userZoom = false;
+  var lastStage = '';
+  var lastBg = '';
+  var hintShown = false;
+  var scrollAnim = null;
+
+  function fitScale(){
+    var cap = 1.5;
+    return Math.max(0.38, Math.min(cap, window.innerWidth / W));
+  }
+
+  function applyScale(s, keepPoint){
+    var prev = scale;
+    if (scrollAnim !== null) { cancelAnimationFrame(scrollAnim); scrollAnim = null; }
+    scale = s;
+    artboard.style.transform = 'scale(' + s + ')';
+    var w = W * s;
+    artboard.style.marginLeft = Math.max(0, (window.innerWidth - w) / 2) + 'px';
+    viewport.style.width = Math.ceil(w) + 'px';
+    viewport.style.height = Math.ceil(artboard.scrollHeight * s) + 'px';
+    if (zoomOutVal) zoomOutVal.textContent = Math.round(s * 100) + '%';
+    if (keepPoint && prev !== s) {
+      var p = (window.scrollY + window.innerHeight / 2) / prev;
+      window.scrollTo(0, Math.max(0, window.scrollY + p * (s - prev)));
+    } else {
+      window.scrollTo(0, 0);
+    }
+    update();
+  }
+
+  function lum(hex){
+    var r = parseInt(hex.slice(1,3),16)/255, g = parseInt(hex.slice(3,5),16)/255, b = parseInt(hex.slice(5,7),16)/255;
+    return 0.2126*r + 0.7152*g + 0.0722*b;
+  }
+
+  function rgba(hex, a){
+    return 'rgba(' + parseInt(hex.slice(1,3),16) + ',' + parseInt(hex.slice(3,5),16) + ',' +
+      parseInt(hex.slice(5,7),16) + ',' + a + ')';
+  }
+
+  function sectionAt(y){
+    var cur = SECTIONS[0];
+    for (var i=0;i<SECTIONS.length;i++){ if (y >= SECTIONS[i].y - 1) cur = SECTIONS[i]; }
+    return cur;
+  }
+
+  function bandAt(y){
+    for (var i=0;i<BANDS.length;i++){
+      if (y >= BANDS[i].y0 && y < BANDS[i].y1) return BANDS[i];
+    }
+    return BANDS[BANDS.length - 1];
+  }
+
+  // Stage background reproduces the PDF bands visible in the viewport:
+  // solid while one band fills the screen, hard-stopped gradient while a
+  // section edge is in view. The page then reads as full-bleed.
+  function stageBackground(topY, botY){
+    var h = Math.max(1, botY - topY);
+    var stops = [];
+    for (var i=0;i<BANDS.length;i++){
+      var b = BANDS[i];
+      if (b.y1 <= topY || b.y0 >= botY) continue;
+      var p0 = (Math.max(topY, b.y0) - topY) / h * 100;
+      var p1 = (Math.min(botY, b.y1) - topY) / h * 100;
+      stops.push(b.c + ' ' + p0.toFixed(3) + '% ' + p1.toFixed(3) + '%');
+    }
+    if (!stops.length) stops.push(BANDS[0].c + ' 0% 100%');
+    return 'linear-gradient(to bottom, ' + stops.join(', ') + ')';
+  }
+
+  function update(){
+    var topY = window.scrollY / scale;
+    var botY = (window.scrollY + window.innerHeight) / scale;
+
+    // stage follows the PDF bands visible in the viewport
+    var bg = stageBackground(topY, botY);
+    if (bg !== lastBg){
+      lastBg = bg;
+      body.style.backgroundImage = bg;
+      document.documentElement.style.backgroundImage = bg;
+    }
+
+    // chrome colours follow the band under the top bar
+    var color = bandAt(topY).c;
+    if (color !== lastStage){
+      lastStage = color;
+      var dark = lum(color) < 0.42;
+      body.dataset.stage = dark ? 'dark' : 'light';
+      body.style.setProperty('--stage-bg', color);
+      body.style.setProperty('--stage-bar', rgba(color, dark ? 0.74 : 0.72));
+      body.style.setProperty('--stage-line', rgba(dark ? '#F1E9DA' : '#2B2622', dark ? 0.16 : 0.16));
+      body.style.setProperty('--stage-fg', dark ? '#F1E9DA' : '#2B2622');
+      body.style.setProperty('--stage-soft', rgba(dark ? '#F1E9DA' : '#2B2622', 0.62));
+    }
+
+    // progress + bar
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    bar.classList.toggle('is-on', window.scrollY > 380);
+    body.classList.toggle('pf-bar-on', window.scrollY > 380);
+
+    // active section in bar and rail
+    var sec = sectionAt((window.scrollY + window.innerHeight * 0.32) / scale);
+    navLinks.forEach(function(a){ a.classList.toggle('is-active', a.dataset.jump === sec.id); });
+    railBtns.forEach(function(b){ b.classList.toggle('is-active', b.dataset.jump === sec.id); });
+    if (railLabel) railLabel.textContent = sec.name;
+
+    // one-time hint about the viewer
+    if (!hintShown && window.scrollY > 1600 && GALLERY.length){
+      hintShown = true;
+      hint.classList.add('is-on');
+      setTimeout(function(){ hint.classList.remove('is-on'); }, 5200);
+    }
+  }
+
+  // animated scroll on button press: one rAF loop, ease-in-out cubic
+  function stopScrollAnim(){
+    if (scrollAnim !== null) { cancelAnimationFrame(scrollAnim); scrollAnim = null; }
+  }
+  function scrollInstant(v){
+    window.scrollTo({ top: v, left: 0, behavior: 'instant' });
+  }
+  function animateScroll(to){
+    stopScrollAnim();
+    var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    to = Math.max(0, Math.min(maxY, to));
+    var start = window.scrollY;
+    var dist = to - start;
+    if (Math.abs(dist) < 1) { scrollInstant(to); return; }
+    var dur = Math.min(1300, Math.max(500, 450 + Math.sqrt(Math.abs(dist)) * 7));
+    var t0 = null;
+    function step(ts){
+      if (t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      scrollInstant(start + dist * e);
+      if (p < 1) { scrollAnim = requestAnimationFrame(step); }
+      else { scrollAnim = null; scrollInstant(to); }
+    }
+    scrollAnim = requestAnimationFrame(step);
+  }
+  ['wheel', 'touchstart', 'keydown'].forEach(function(ev){
+    window.addEventListener(ev, stopScrollAnim, { passive: true });
+  });
+
+  function jump(id){
+    var sec = SECTIONS.filter(function(s){ return s.id === id; })[0];
+    if (!sec) return;
+    var y = Math.max(0, sec.y * scale - (id === 'top' ? 0 : 82));
+    animateScroll(y);
+  }
+
+  document.querySelectorAll('[data-jump]').forEach(function(el){
+    el.addEventListener('click', function(e){ e.preventDefault(); jump(el.dataset.jump); });
+  });
+
+  // cover menu inside the artboard
+  document.querySelectorAll('.navbtn').forEach(function(btn){
+    btn.addEventListener('click', function(e){ e.preventDefault(); jump(btn.getAttribute('data-target')); });
+  });
+
+  // zoom
+  function stepZoom(d){
+    var next = Math.round((scale + d) * 100) / 100;
+    next = Math.max(0.38, Math.min(3, next));
+    if (next !== scale) { userZoom = true; applyScale(next, true); }
+  }
+  document.getElementById('pf-zoom-in').addEventListener('click', function(){ stepZoom(0.15); });
+  document.getElementById('pf-zoom-out').addEventListener('click', function(){ stepZoom(-0.15); });
+
+  // ---- contact info dialog (two tabs: contacts / payment details) ----
+  var payDlg = document.getElementById('pf-paydlg');
+  var payX = document.getElementById('pf-pay-x');
+  var payTabs = document.getElementById('pf-tabs');
+  var payTabBtns = Array.prototype.slice.call(payTabs.querySelectorAll('[role="tab"]'));
+  var payLast = null;
+  function selectTab(name, focus){
+    payTabs.setAttribute('data-tab', name);
+    payTabBtns.forEach(function(b){
+      var on = b.id === 'pf-tab-' + name;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+      var pane = document.getElementById(b.getAttribute('aria-controls'));
+      if (pane) pane.hidden = !on;
+      if (on && focus) b.focus();
+    });
+  }
+  payTabBtns.forEach(function(b, i){
+    b.addEventListener('click', function(){ selectTab(b.id.replace('pf-tab-', '')); });
+    b.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+        e.preventDefault();
+        var n = payTabBtns.length;
+        var next = payTabBtns[(i + (e.key === 'ArrowRight' ? 1 : n - 1)) % n];
+        selectTab(next.id.replace('pf-tab-', ''), true);
+      }
+    });
+  });
+  function openPay(btn){
+    payLast = btn || null;
+    selectTab('contacts');
+    payDlg.classList.add('is-open');
+    body.classList.add('pf-pay-open');
+    if (payX) payX.focus();
+  }
+  function closePay(){
+    if (!payDlg.classList.contains('is-open')) return;
+    payDlg.classList.remove('is-open');
+    body.classList.remove('pf-pay-open');
+    if (payLast && payLast.focus) payLast.focus();
+  }
+  document.querySelectorAll('[data-pay-open]').forEach(function(b){
+    b.addEventListener('click', function(e){ e.preventDefault(); stopScrollAnim(); openPay(b); });
+  });
+  payDlg.addEventListener('click', function(e){ if (e.target === payDlg) closePay(); });
+  if (payX) payX.addEventListener('click', closePay);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && payDlg.classList.contains('is-open')) closePay();
+  });
+  function copyFallback(t){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (err) {}
+  }
+  function copyText(t){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).catch(function(){ copyFallback(t); });
+    } else {
+      copyFallback(t);
+    }
+  }
+  document.querySelectorAll('.pf-payrow[data-copy]').forEach(function(row){
+    var sr = row.querySelector('.pf-sr');
+    var timer = null;
+    row.addEventListener('click', function(){
+      copyText(row.getAttribute('data-copy') || '');
+      row.classList.add('is-copied');
+      if (sr) sr.textContent = 'Номер скопирован';
+      clearTimeout(timer);
+      timer = setTimeout(function(){
+        row.classList.remove('is-copied');
+        if (sr) sr.textContent = '';
+      }, 1700);
+    });
+  });
+
+  // ---- viewer ----
+  var lb = document.getElementById('pf-lb');
+  var lbImg = document.getElementById('pf-lb-img');
+  var lbSec = document.getElementById('pf-lb-sec');
+  var lbCount = document.getElementById('pf-lb-count');
+  var lbIndex = -1;
+  var LB_BY_SRC = {};
+  GALLERY.forEach(function(g, i){ LB_BY_SRC[g.src] = i; });
+
+  function captionFor(item){
+    return sectionAt(item.y).name;
+  }
+
+  function openLb(i){
+    if (i < 0 || i >= GALLERY.length) return;
+    lbIndex = i;
+    var item = GALLERY[i];
+    lbImg.src = item.src;
+    lbImg.alt = captionFor(item) + ' — работа ' + (i + 1);
+    lbSec.textContent = captionFor(item);
+    lbCount.textContent = (i + 1) + ' / ' + GALLERY.length;
+    lb.classList.add('is-open');
+    body.classList.add('pf-lb-open');
+  }
+
+  function openLbBySrc(src){
+    if (!src) return;
+    var i = LB_BY_SRC[src];
+    if (i === undefined) return;
+    openLb(i);
+  }
+
+  function closeLb(){
+    lb.classList.remove('is-open');
+    body.classList.remove('pf-lb-open');
+  }
+
+  function moveLb(d){
+    if (lbIndex < 0) return;
+    openLb((lbIndex + d + GALLERY.length) % GALLERY.length);
+  }
+
+  document.addEventListener('click', function(e){
+    var el = e.target.closest ? e.target.closest('img[data-lb]') : null;
+    if (el) openLbBySrc(el.dataset.lb);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' '){
+      var el = document.activeElement;
+      if (el && el.matches && el.matches('img[data-lb]')){ e.preventDefault(); openLbBySrc(el.dataset.lb); }
+    }
+  });
+
+  document.getElementById('pf-lb-close').addEventListener('click', closeLb);
+  document.getElementById('pf-lb-prev').addEventListener('click', function(){ moveLb(-1); });
+  document.getElementById('pf-lb-next').addEventListener('click', function(){ moveLb(1); });
+  lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+
+  document.addEventListener('keydown', function(e){
+    if (!lb.classList.contains('is-open')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') moveLb(-1);
+    if (e.key === 'ArrowRight') moveLb(1);
+  });
+
+  // ---- boot ----
+  var resizeTimer = null;
+  window.addEventListener('resize', function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){
+      baseScale = fitScale();
+      applyScale(userZoom ? scale : baseScale, true);
+    }, 140);
+  });
+
+  var ticking = false;
+  window.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){ ticking = false; update(); });
+  }, { passive: true });
+
+  baseScale = fitScale();
+  applyScale(baseScale, false);
+  window.scrollTo(0, 0);
+  requestAnimationFrame(function(){ body.classList.add('pf-ready'); });
+})();
+
+</script>
+</body>
+</html>
