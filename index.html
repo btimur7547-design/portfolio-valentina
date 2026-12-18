@@ -784,7 +784,7 @@ body.pf-pay-open{overflow:hidden}
     if (keepPoint && prev !== s) {
       var p = (window.scrollY + window.innerHeight / 2) / prev;
       window.scrollTo(0, Math.max(0, window.scrollY + p * (s - prev)));
-    } else {
+    } else if (!keepPoint) {
       window.scrollTo(0, 0);
     }
     update();
@@ -1081,8 +1081,14 @@ body.pf-pay-open{overflow:hidden}
   window.addEventListener('resize', function(){
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function(){
-      baseScale = fitScale();
-      applyScale(userZoom ? scale : baseScale, true);
+      var fit = fitScale();
+      var target = userZoom ? scale : fit;
+      baseScale = fit;
+      // Only rescale when the fit width really changed. On phones scrolling down
+      // hides the address bar: that fires resize (height only), and rescaling
+      // with the same scale used to jump the page back to the top.
+      if (target !== scale) applyScale(target, true);
+      else update();
     }, 140);
   });
 
